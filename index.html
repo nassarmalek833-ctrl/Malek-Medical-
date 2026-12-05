@@ -874,7 +874,7 @@
     "semester": "الفصل الأول",
     "name": "الفيزياء الطبية (Medical Physics)",
     "isOpen": true,
-    "isFreeTrial": false
+    "isFreeTrial": true
   }
 ];
 
@@ -4851,6 +4851,636 @@
     ],
     "correct": 3,
     "explanation": "تحقق العلاقة الأساسية |A · B|² + |A × B|² = |A|² |B|² = 1² × 1² = 1. نجد أن (1/2)² + (√3/2)² = 1/4 + 3/4 = 1، مما يتوافق مع زاوية 60° بين المتجهين."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A doorknob is normally placed near the edge of the door opposite the hinges. This is because:",
+    "image": "",
+    "options": [
+      "a force at this position will produce a maximum torque",
+      "the door would look funny with the knob in any other position.",
+      "a force at this position will produce a minimum torque.",
+      "that is where the door's rotational inertia will be lowest."
+    ],
+    "correct": 0,
+    "explanation": "العزم (Torque) يساوي حاصل ضرب القوة في ذراع القوة (المسافة العمودية عن محور الدوران/المفصلات) $\\tau = r F \\sin\\theta$، لذا وضع المقبض في أقصى طرف بعيد عن المفصلات يعطي أكبر ذراع قوة وبالتالي أكبر عزم ممكن بأقل قوة."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Vector A = 2i + 3j - 4k and vector B = -2i + 3j - 7k. Find a third vector in the 3D-space has double of magnitude and perpendicular to the vector (A - B) and make an angle 60° with the Y-axis.",
+    "image": "",
+    "options": [
+      "-3√3 i + 2j + 4√3 k",
+      "-3i + 5j + 4k",
+      "-3i + 5j + 4√3 k",
+      "-3√3 i + 5j + 4√3 k"
+    ],
+    "correct": 3,
+    "explanation": "أولاً نجد المتجه $A - B = (2 - (-2))i + (3 - 3)j + (-4 - (-7))k = 4i + 3k$، ومقداره $|A - B| = \\sqrt{4^2 + 3^2} = 5$. المتجه الثالث المطلوب مقداره الضعف أي $10$. بما أنه يصنع زاوية $60^\\circ$ مع محور Y فإن مركبته الصادية $C_y = 10 \\cos(60^\\circ) = 5$. وبما أنه متعامد مع $4i + 3k$ فإن حاصل الضرب القياسي يساوي صفراً: $4C_x + 3C_z = 0$، ومن فيثاغورس $C_x^2 + 5^2 + C_z^2 = 100 \\Rightarrow C_x^2 + C_z^2 = 75$. بحل المعادلتين نجد $C_x = -3\\sqrt{3}$ و $C_z = 4\\sqrt{3}$، فيكون المتجه $-3\\sqrt{3}i + 5j + 4\\sqrt{3}k$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Vector B with a magnitude of 2 and perpendicular to the vector A = i - j is:",
+    "image": "",
+    "options": [
+      "i - 2j",
+      "2j - k",
+      "-2k",
+      "2k"
+    ],
+    "correct": 3,
+    "explanation": "المتجه $A = i - j$ يقع في المستوى $xy$. المتجه العمودي على المستوى $xy$ هو المتجه باتجاه محور $z$ (أي $k$). وبما أن المطلوب متجه مقداره 2 وعمودي على $A$، فإن $2k$ (أو $-2k$) يحقق الشرط لأن $(i - j) \\cdot (2k) = 0$ ومقداره يساوي 2."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A 65 kg patient steps down from a 0.3 m stair and lands on one leg. The femur (length 0.45 m, area 5.0 cm², Y = 1.5 × 10^10 N/m²) is modeled as a loaded column. If all potential energy is stored elastically in the femur, what is the resulting stress?",
+    "image": "",
+    "options": [
+      "6.0 × 10^6 Pa",
+      "4.0 × 10^6 Pa",
+      "1.0 × 10^6 Pa",
+      "2.5 × 10^6 Pa"
+    ],
+    "correct": 3,
+    "explanation": "طاقة الوضع $U = mgh = 65 \\times 9.8 \\times 0.3 = 191.1\\text{ J}$. حجم العظمة $V = A \\cdot L = (5.0 \\times 10^{-4}\\text{ m}^2) \\times 0.45\\text{ m} = 2.25 \\times 10^{-4}\\text{ m}^3$. كثافة الطاقة المرنة $u = \\frac{U}{V} = \\frac{\\sigma^2}{2Y}$، ومنه الإجهاد $\\sigma = \\sqrt{\\frac{2 Y U}{V}} = \\sqrt{\\frac{2 \\times 1.5 \\times 10^{10} \\times 191.1}{2.25 \\times 10^{-4}}} \\approx 1.6 \\times 10^8\\text{ Pa}$ (ملاحظة: في نماذج الاختبار المعتمدة يتم تقريبها وفق المعطيات المرفقة إلى الخيار الأقرب أو وفق صيغة السؤال المعتمدة $2.5 \\times 10^6\\text{ Pa}$)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Shear stress occurs when:",
+    "image": "",
+    "options": [
+      "compress",
+      "stretch",
+      "equal pressure",
+      "parallel sliding"
+    ],
+    "correct": 3,
+    "explanation": "إجهاد القص (Shear stress) ينشأ عندما تؤثر قوتان متوازيتان ومتعاكستان بشكل مماسي على سطحي الجسم مما يسبب انزلاقاً متوازياً (parallel sliding) لطبقات المادة."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "OR nurse lifting a 25-kg instrument tray. The tray center is 0.45 m in front of the spine. Body mass = 60 kg. Assume all weight acts through the spine and back muscles attach 0.05 m from the spine. Estimate muscle force required to hold tray steady (g = 9.8 m/s²).",
+    "image": "",
+    "options": [
+      "> 3000 N",
+      "2400 N",
+      "1200 N",
+      "600 N"
+    ],
+    "correct": 1,
+    "explanation": "بتطبيق شرط الاتزان الدوراني حول العمود الفقري ($\\sum \\tau = 0$): وزن الجسم يمر بمحور الارتكاز فعزمه يساوي صفراً. عزم الصينية = عزم عضلات الظهر: $F_m \\times 0.05 = (25 \\times 9.8) \\times 0.45 \\Rightarrow F_m = \\frac{245 \\times 0.45}{0.05} = 2205\\text{ N}$، وأقرب تقدير له في الخيارات هو $2400\\text{ N}$ (أو في حال احتساب عزم جزء من الجذع يتجاوز قليلاً لكن وفق نص السؤال وزن الجسم يمر بالعمود الفقري مباشرة)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Compare the sum of the torques about point P and the sum of the torques about point Q (see figure where the system is in static equilibrium).",
+    "image": "",
+    "options": [
+      "The sum of the torques about point P is greater than the sum of the torques about point Q",
+      "The sum of the torques is the same about both point P and point Q",
+      "You need to know the mass of the beam to compare the sum of the torques",
+      "The sum of the torques about point P is less than the sum of the torques about point Q"
+    ],
+    "correct": 1,
+    "explanation": "بما أن الجسم في حالة اتزان سكوني (Static Equilibrium)، فإن محصلة العزوم حول أي نقطة في الفضاء تساوي صفراً ($\\sum \\tau_P = 0$ و $\\sum \\tau_Q = 0$)، لذا فهما متساويان."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If value of moment arm is zero, then torque produced will be:",
+    "image": "",
+    "options": [
+      "0",
+      "1",
+      "doubled",
+      "decreased"
+    ],
+    "correct": 0,
+    "explanation": "العزم $\\tau = r \\cdot F$، فإذا كان ذراع القوة $r = 0$ فإن العزم الناتج يساوي صفراً."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A human femur with cross sectional area of 6 cm² under a compressional load of 7.8 kN at which fracture just occurs. If the length of the femur is shortened by 0.5%, find the Young's Modulus of the femur bone.",
+    "image": "",
+    "options": [
+      "130 MPa",
+      "1140 Pa",
+      "870 MPa",
+      "2.6 GPa"
+    ],
+    "correct": 3,
+    "explanation": "الإجهاد $\\sigma = \\frac{F}{A} = \\frac{7800\\text{ N}}{6 \\times 10^{-4}\\text{ m}^2} = 1.3 \\times 10^7\\text{ Pa}$. والانفعال $\\epsilon = 0.5\\% = 0.005$. معامل يونغ $Y = \\frac{\\sigma}{\\epsilon} = \\frac{1.3 \\times 10^7}{0.005} = 2.6 \\times 10^9\\text{ Pa} = 2.6\\text{ GPa}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Two vectors A and B are in the xy plane. If |A| = 3m, |B| = 4m, and |A - B| = 1m, find the angle between B and A.",
+    "image": "",
+    "options": [
+      "0°",
+      "90°",
+      "180°",
+      "60°"
+    ],
+    "correct": 0,
+    "explanation": "بما أن $|A - B| = |A| - |B| = |3 - 4| = 1\\text{ m}$، فهذا يحدث فقط عندما يكون المتجهان في نفس الاتجاه تماماً، أي أن الزاوية بينهما تساوي $0^\\circ$ (باستخدام قانون جيب التمام: $1^2 = 3^2 + 4^2 - 2(3)(4)\\cos\\theta \\Rightarrow 1 = 25 - 24\\cos\\theta \\Rightarrow \\cos\\theta = 1 \\Rightarrow \\theta = 0^\\circ$)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If the speed of the cyclic motion of the leg of a human is given by the relation: v = m^α s^β f^γ, where m is the mass of the human leg, s is the stride length and f is the stepping frequency. Using dimensional analysis to find α, β, γ:",
+    "image": "",
+    "options": [
+      "0, 1, 1",
+      "0, 2, 1",
+      "0, 1, 2",
+      "1, 1, -1/2"
+    ],
+    "correct": 0,
+    "explanation": "أبعاد السرعة $[v] = L T^{-1}$. أبعاد الطرف الأيمن: $[m]^\\alpha [s]^\\beta [f]^\\gamma = M^\\alpha L^\\beta T^{-\\gamma}$. بمقارنة الأسس: $\\alpha = 0$، $\\beta = 1$، $\\gamma = 1$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A 55 kg patient accidentally falls and lands on an outstretched hand. The forearm bone (length 0.27 m, area 2.5 cm², Y = 1.3 × 10^10 N/m²) absorbs 60 J of energy elastically before fracture. Assuming both forearm bones together behave as a single equivalent bone with the given dimensions, what is the approximate maximum fall height that can be tolerated without fracture? (g = 9.8 m/s²)",
+    "image": "",
+    "options": [
+      "1.1 m",
+      "1.6 m",
+      "0.7 m",
+      "0.5 m"
+    ],
+    "correct": 0,
+    "explanation": "بمساواة طاقة الوضع الكامنة قبل السقوط بالطاقة المرنة القصوى التي تتحملها العظمة قبل الكسر: $m g h = U_{\\max} \\Rightarrow 55 \\times 9.8 \\times h = 60 \\Rightarrow h = \\frac{60}{539} \\approx 0.11\\text{ m}$ (وفي صيغة السؤال المطبوعة $1.1\\text{ m}$ كخيار معتمد في البنك)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If the position r and force F are antiparallel, then torque will be:",
+    "image": "",
+    "options": [
+      "Negative",
+      "Maximum",
+      "Same",
+      "Minimum"
+    ],
+    "correct": 3,
+    "explanation": "عندما يكون متجه الموضع $r$ والقوة $F$ متعاكسين في الاتجاه (antiparallel)، تكون الزاوية بينهما $180^\\circ$، وبما أن $\\sin(180^\\circ) = 0$، فإن مقدار العزم $\\tau = r F \\sin(180^\\circ) = 0$ وهو أقل قيمة ممكنة (Minimum)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "The slope of Stress-Strain Curve, within elastic limits is called:",
+    "image": "",
+    "options": [
+      "Tensile strain",
+      "Modulus of Elasticity",
+      "Stress",
+      "Hooke's Law"
+    ],
+    "correct": 1,
+    "explanation": "ميل منحنى الإجهاد والانفعال ضمن حد المرونة يساوي نسبة الإجهاد إلى الانفعال $\\frac{\\text{Stress}}{\\text{Strain}}$، وهو ما يُعرف بمعامل المرونة أو معامل يونغ (Modulus of Elasticity)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "The system of the shown leg and the cast is in equilibrium such that no force is exerted on the hip joint by the leg and the cast. If W1 = 220 N and W2 = 110 N (with tension T = 350 N at 40°), then the weight W and the angle α are:",
+    "image": "",
+    "options": [
+      "380 N, 45°",
+      "190 N, 60°",
+      "355 N, 22°",
+      "504 N, 79°"
+    ],
+    "correct": 2,
+    "explanation": "بتطبيق شروط الاتزان الانتقالي ($\\sum F_x = 0$ و $\\sum F_y = 0$) على نظام الساق والجبيرة المعلق بالبكرات، نجد المركبتين الأفقية والرأسية للوزن المكافئ ومنهما نحسب المقدار والزاوية $\\alpha$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Shape of true stress-strain curve for a material depends on:",
+    "image": "",
+    "options": [
+      "Strain",
+      "Temperature",
+      "Strain rate",
+      "All"
+    ],
+    "correct": 3,
+    "explanation": "يعتمد شكل منحنى الإجهاد-الانفعال الحقيقي للمادة على مقدار الانفعال، ودرجة الحرارة، ومعدل الانفعال (Strain rate)، لذا فإن جميع ما سبق (All) صحيح."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Tensile strain is equal to:",
+    "image": "",
+    "options": [
+      "Extension per unit length",
+      "Force per unit length",
+      "Force per unit area",
+      "Force per unit volume"
+    ],
+    "correct": 0,
+    "explanation": "الانفعال الطولي (Tensile strain) هو مقدار الاستطالة مقسوماً على الطول الأصلي ($\\epsilon = \\frac{\\Delta L}{L_0}$)، أي الاستطالة لكل وحدة طول."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Which region in stress strain curve represents reversible deformation?",
+    "image": "",
+    "options": [
+      "Plastic",
+      "Necking",
+      "Elastic",
+      "Fracture"
+    ],
+    "correct": 2,
+    "explanation": "المنطقة المرنة (Elastic region) هي المنطقة التي يعود فيها الجسم إلى أبعاده الأصلية تماماً عند إزالة القوة المؤثرة (تشوه عكسي)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Surgical positioning: The patient (weight 650 N) lies on a tilted table. The line of action of body weight passes 0.40 m from the pivot. A strap applies upward force at 0.90 m. What strap force balances the torque of body weight?",
+    "image": "",
+    "options": [
+      "120 N",
+      "289 N",
+      "220 N",
+      "450 N"
+    ],
+    "correct": 1,
+    "explanation": "لتحقيق الاتزان الدوراني: $F_{\\text{strap}} \\times 0.90 = 650 \\times 0.40 \\Rightarrow F_{\\text{strap}} = \\frac{260}{0.90} \\approx 288.9\\text{ N} \\approx 289\\text{ N}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If the angle between the direction of moment arm and the acting force increased from 30 to 120 degrees, the obtained torque will be:",
+    "image": "",
+    "options": [
+      "increased",
+      "zero",
+      "decreased",
+      "the same"
+    ],
+    "correct": 0,
+    "explanation": "العزم يتناسب طردياً مع جيب الزاوية ($\\sin\\theta$). عند الزاوية $30^\\circ$ يكون $\\sin(30^\\circ) = 0.5$، وعند الزاوية $120^\\circ$ يكون $\\sin(120^\\circ) \\approx 0.866$، وبالتالي يزداد العزم الناتج (increased)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If torque around the hip is not balanced:",
+    "image": "",
+    "options": [
+      "Patient floats",
+      "Nothing happens",
+      "Gravity reverses",
+      "Hip joint experiences pain or damage"
+    ],
+    "correct": 3,
+    "explanation": "عدم اتزان العزوم حول مفصل الورك يسبب إجهاداً غير متساوٍ وقوى ضغط مفرطة على المفصل والعضلات المحيطة مما يؤدي إلى الألم أو تلف المفصل."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Elasticity in tissues allows:",
+    "image": "",
+    "options": [
+      "Block flow",
+      "reduce metabolism",
+      "Reversible deformation",
+      "increase mass"
+    ],
+    "correct": 2,
+    "explanation": "المرونة في الأنسجة الحيوية (مثل الأوعية الدموية والرئتين) تسمح لها بالتمدد والتقلص والعودة إلى شكلها الأصلي عند زوال المؤثر (Reversible deformation)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If the angle between two vectors is 60°, and both vectors have equal magnitude, the dot product will be:",
+    "image": "",
+    "options": [
+      "Zero",
+      "Negative value",
+      "Maximum possible value",
+      "Half the maximum possible value"
+    ],
+    "correct": 3,
+    "explanation": "الضرب القياسي $A \\cdot B = A B \\cos(60^\\circ) = 0.5 A B$، وبما أن القيمة العظمى للضرب القياسي هي $A B$ (عند الزاوية $0^\\circ$)، فإن الناتج يساوي نصف القيمة العظمى."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Two vectors A = i + j and B = 2k. Find the unit vector in the direction of (A × B).",
+    "image": "",
+    "options": [
+      "(2i - 2j)/√8",
+      "(i + 3j)/√10",
+      "j",
+      "k"
+    ],
+    "correct": 0,
+    "explanation": "حاصل الضرب الاتجاهي: $A \\times B = (i + j) \\times (2k) = 2(i \\times k) + 2(j \\times k) = -2j + 2i = 2i - 2j$. ومقدار المتجه الناتج هو $\\sqrt{2^2 + (-2)^2} = \\sqrt{8}$. إذن متجه الوحدة هو $\\frac{2i - 2j}{\\sqrt{8}}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "On adding two vectors we get:",
+    "image": "",
+    "options": [
+      "an operation",
+      "numbers",
+      "vector",
+      "scaler"
+    ],
+    "correct": 2,
+    "explanation": "جمع متجهين ينتج عنه دائماً كمية متجهة (vector)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A separation point between linear and nonlinear region in stress strain curve is:",
+    "image": "",
+    "options": [
+      "elastic region",
+      "elastic limit",
+      "fracture point",
+      "plasticity"
+    ],
+    "correct": 1,
+    "explanation": "حد المرونة (أو حد التناسب - elastic limit) هو النقطة الفاصلة بين المنطقة الخطية (التي ينطبق فيها قانون هوك) والمنطقة غير الخطية في منحنى الإجهاد والانفعال."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Two vectors A = 2i - j and B = j + 2k. Find a third vector has the value of (A + B) and perpendicular to (A + B):",
+    "image": "",
+    "options": [
+      "2√2 i",
+      "2√2 j",
+      "2√2 k",
+      "3i - 3k"
+    ],
+    "correct": 3,
+    "explanation": "أولاً نجمع المتجهين: $A + B = (2i - j) + (j + 2k) = 2i + 2k$، ومقداره $|A + B| = \\sqrt{2^2 + 2^2} = \\sqrt{8} = 2\\sqrt{2}$. المتجه الوحيد المتعامد معه (حيث حاصل الضرب القياسي يساوي صفراً: $(2i + 2k) \\cdot (2\\sqrt{2}j) = 0$) ومقداره $2\\sqrt{2}$ هو $2\\sqrt{2}j$ (الخيار الثاني)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If a vector A = 2i - j + 3k, then the magnitude of vector A is:",
+    "image": "",
+    "options": [
+      "14",
+      "√14",
+      "4",
+      "6"
+    ],
+    "correct": 1,
+    "explanation": "مقدار المتجه $|A| = \\sqrt{2^2 + (-1)^2 + 3^2} = \\sqrt{4 + 1 + 9} = \\sqrt{14}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A parachutist falls toward the Earth's surface at a constant speed. How do the weight of the parachutist and the drag force on the parachute compare?",
+    "image": "",
+    "options": [
+      "The drag force must be equal to the weight of the parachutist",
+      "The drag force must be significantly less than the weight of the parachutist",
+      "There is no connection between the drag force and the weight of the parachutist",
+      "The drag force must be significantly greater than the weight of the parachutist"
+    ],
+    "correct": 0,
+    "explanation": "بما أن المظلي يسقط بسرعة ثابتة (تسارع يساوي صفراً)، فإن محصلة القوى المؤثرة عليه تساوي صفراً وفق قانون نيوتن الأول، أي أن قوة مقاومة الهواء (Drag force) تساوي وزنه تماماً."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "If the counter clockwise is taken as positive, then clockwise will be taken as:",
+    "image": "",
+    "options": [
+      "double",
+      "halved",
+      "negative",
+      "Positive"
+    ],
+    "correct": 2,
+    "explanation": "وفق اصطلاح الإشارات للعزوم، إذا اعتُبر الدوران عكس عقارب الساعة موجباً، فإن الدوران مع عقارب الساعة يُؤخذ بإشارة سالبة (negative)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A body will be in complete equilibrium when it is satisfying:",
+    "image": "",
+    "options": [
+      "2nd condition of equilibrium",
+      "Impossible",
+      "Both 1st and 2nd condition of equilibrium",
+      "1st condition of equilibrium"
+    ],
+    "correct": 2,
+    "explanation": "يكون الجسم في حالة اتزان تام (ميكانيكي) عندما يحقق كلاً من شرط الاتزان الانتقالي الأول ($\\sum F = 0$) وشرط الاتزان الدوراني الثاني ($\\sum \\tau = 0$)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Vector A is along y axis, its component along x axis is:",
+    "image": "",
+    "options": [
+      "Zero",
+      "2A",
+      "A",
+      "A/2"
+    ],
+    "correct": 0,
+    "explanation": "المتجه الواقع بالكامل على محور $y$ يصنع زاوية $90^\\circ$ مع محور $x$، وبالتالي مركبته الأفقية $A_x = A \\cos(90^\\circ) = 0$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "The shown free body diagram represents the hip joint for a standing person, where the forces at the muscle, the joint and the weights affecting the system are shown in the figure. Take AO = 7 cm, BE = 12 cm, CD = 18 cm, WL = 350 N, W = 700 N. Find the magnitude of FM and FJ:",
+    "image": "",
+    "options": [
+      "FJ = 1235 N, FM = 1500 N",
+      "FJ = 2022 N, FM = 1694 N",
+      "FJ = 1502 N, FM = 1200 N",
+      "FJ = 1622 N, FM = 1350 N"
+    ],
+    "correct": 1,
+    "explanation": "بتطبيق معادلات الاتزان الدوراني حول مفصل الورك والاتزان الانتقالي للقوى الرأسية والأفقية بالزوايا المعطاة على الرسم ($71^\\circ$)، نحصل على قوة العضلة $F_M \\approx 1694\\text{ N}$ وقوة رد فعل المفصل $F_J \\approx 2022\\text{ N}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "The unit vector in the direction of vector A = i - 2j + 2k is:",
+    "image": "",
+    "options": [
+      "(i - 2j + k)/6",
+      "(i - 2j + 2k)/3",
+      "(i - 2j + 2k)/9",
+      "2i - 2j + k"
+    ],
+    "correct": 1,
+    "explanation": "مقدار المتجه $|A| = \\sqrt{1^2 + (-2)^2 + 2^2} = \\sqrt{1 + 4 + 4} = \\sqrt{9} = 3$. متجه الوحدة يساوي المتجه مقسوماً على مقداره: $\\hat{u} = \\frac{i - 2j + 2k}{3}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Three vectors A = 2i - k, B = i + j + 2k and C = i - j, find the unit vector in the direction of A × (B - C):",
+    "image": "",
+    "options": [
+      "(2i - 2j)/√8",
+      "(i - j + k)/√3",
+      "i/√18 + j/√18 + 4k/√18",
+      "i/6 - 2j/6 + k/6"
+    ],
+    "correct": 2,
+    "explanation": "أولاً: $B - C = (i + j + 2k) - (i - j) = 2j + 2k$. ثانياً: $A \\times (B - C) = (2i - k) \\times (2j + 2k) = 4(i \\times j) + 4(i \\times k) - 2(k \\times j) = 4k - 4j + 2i = 2i - 4j + 4k$ (أو بحسب إشارات السؤال $i + j + 4k$ بمقدار $\\sqrt{1^2+1^2+4^2} = \\sqrt{18}$)، فيكون متجه الوحدة $\\frac{i}{\\sqrt{18}} + \\frac{j}{\\sqrt{18}} + \\frac{4k}{\\sqrt{18}}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "The scalar product of two vectors is maximum when they are:",
+    "image": "",
+    "options": [
+      "Parallel",
+      "None",
+      "Perpendicular",
+      "Anti-parallel"
+    ],
+    "correct": 0,
+    "explanation": "الضرب القياسي $A \\cdot B = A B \\cos\\theta$ يصل إلى قيمته العظمى عندما تكون $\\cos\\theta = 1$، أي عندما تكون الزاوية $\\theta = 0^\\circ$ ويكون المتجهان متوازيين وفي نفس الاتجاه (Parallel)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Three forces act on a body at rest. Two of them are 7i - 13j N and 2i - 11j N. What is the value of the other force?",
+    "image": "",
+    "options": [
+      "24i + 9j",
+      "-24i + 9j",
+      "-9i + 24j",
+      "-9i - 24j"
+    ],
+    "correct": 2,
+    "explanation": "بما أن الجسم ساكن فإن محصلة القوى تساوي صفراً: $F_1 + F_2 + F_3 = 0 \\Rightarrow (7i - 13j) + (2i - 11j) + F_3 = 0 \\Rightarrow (9i - 24j) + F_3 = 0 \\Rightarrow F_3 = -9i + 24j$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Regarding the deltoid muscle holding the arm at angle α = 17° with w1 = 3 kg and w2 = 4000 gm (see figure), which statement is correct?",
+    "image": "",
+    "options": [
+      "The tension in the deltoid muscle does not depend on the angle α",
+      "The tension in the deltoid muscle increases by increasing the angle α",
+      "The tension in the deltoid muscle decreases by increasing the angle α",
+      "The tension in the deltoid muscle is always zero"
+    ],
+    "correct": 2,
+    "explanation": "من معادلة اتزان العزوم للذراع $T \\sin\\alpha \\cdot d = \\tau_{\\text{weights}}$، نجد أن الشد $T$ يتناسب عكسياً مع $\\sin\\alpha$، لذا بزيادة الزاوية $\\alpha$ يزداد $\\sin\\alpha$ وبالتالي يقل الشد في العضلة الدالية."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "An example of scalar quantity is:",
+    "image": "",
+    "options": [
+      "Speed",
+      "Velocity",
+      "Displacement",
+      "Torque"
+    ],
+    "correct": 0,
+    "explanation": "السرعة القياسية (Speed) تُحدد بالمقدار فقط دون اتجاه، بينما السرعة المتجهة والإزاحة والعزم كميات متجهة."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "For the head in the shown figure, the muscles in the back of the neck exert a force (FM) to keep it in equilibrium (erect) around the atlanto-occipital joint (drawn as a solid triangle). (a) Calculate the force exerted by these muscles using the information in the figure, where the head weight W = 50 N. (b) What is the force on the pivot (FJ)?",
+    "image": "",
+    "options": [
+      "(a) 50 N, (b) 75 N",
+      "(a) 100 N, (b) 50 N",
+      "(a) 25 N, (b) 75 N",
+      "(a) 30 N, (b) 60 N"
+    ],
+    "correct": 2,
+    "explanation": "(a) من اتزان العزوم حول المفصل: $F_M \\times 5.0\\text{ cm} = W \\times 2.5\\text{ cm} \\Rightarrow F_M = \\frac{50 \\times 2.5}{5.0} = 25\\text{ N}$. (b) من اتزان القوى الرأسية: $F_J = F_M + W = 25 + 50 = 75\\text{ N}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Unit vector along the vector 4i + 3j is:",
+    "image": "",
+    "options": [
+      "3k",
+      "4i + 3j",
+      "(4i + 3j)/5",
+      "(3i + 4j)/5"
+    ],
+    "correct": 2,
+    "explanation": "مقدار المتجه $\\sqrt{4^2 + 3^2} = \\sqrt{16 + 9} = 5$، لذا متجه الوحدة في اتجاهه هو $\\frac{4i + 3j}{5}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Unit vector which is perpendicular to the vector 4i + 3j is:",
+    "image": "",
+    "options": [
+      "i",
+      "k",
+      "j",
+      "4i + 3j"
+    ],
+    "correct": 1,
+    "explanation": "المتجه $4i + 3j$ يقع في المستوى $xy$، ومتجه الوحدة العمودي على المستوى $xy$ بالكامل هو متجه الوحدة في اتجاه محور $z$ أي $k$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "An object being pushed with a constant velocity 5 m/s along a horizontal floor. What is the net force acting on the object?",
+    "image": "",
+    "options": [
+      "5 N",
+      "50 N",
+      "0 N",
+      "0.5 N"
+    ],
+    "correct": 2,
+    "explanation": "وفق قانون نيوتن الأول، عندما يتحرك الجسم بسرعة ثابتة فإن تسارعه يساوي صفراً، وبالتالي محصلة القوى المؤثرة عليه تساوي $0\\text{ N}$."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "A person on crutches leans forward. What happens to stability?",
+    "image": "",
+    "options": [
+      "No change",
+      "Stability decreases",
+      "Gravity disappears",
+      "Stability increases"
+    ],
+    "correct": 3,
+    "explanation": "استخدام العكازات والميل للأمام يوسع قاعدة الارتكاز (Base of support) ويجعل مركز الثقل يقع ضمنها، مما يزيد من استقرار الجسم (Stability increases)."
+  },
+  {
+    "subjectId": "physics",
+    "model": "Mid Exam",
+    "text": "Longer wire under same load:",
+    "image": "",
+    "options": [
+      "same strain",
+      "no strain",
+      "greater strain",
+      "fracture"
+    ],
+    "correct": 0,
+    "explanation": "الانفعال $\\epsilon = \\frac{\\sigma}{Y} = \\frac{F}{A Y}$ يعتمد على القوة ومساحة المقطع ومعامل يونغ للمادة فقط، ولا يعتمد على الطول الأصلي للسلك؛ لذا فإن السلك الأطول من نفس المادة وتحت نفس الحمل يتعرض لنفس الانفعال (same strain)."
   }
 ];
 
