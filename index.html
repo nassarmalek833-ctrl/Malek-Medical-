@@ -75,8 +75,7 @@
     @media (max-width:640px){.flashcard-scene{height:280px;}#translatorPanel{width:calc(100vw - 32px);left:16px;bottom:88px;}#translatorFab{width:48px;height:48px;font-size:20px;bottom:16px;left:16px;}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
   </style>
-</head>
-<body class="min-h-screen flex flex-col" oncontextmenu="return false;">
+</head><body class="min-h-screen flex flex-col" oncontextmenu="return false;">
 
   <!-- Splash Screen -->
   <div id="splashScreen">
@@ -404,479 +403,464 @@
         <div id="reviewContainer" class="space-y-4 mb-6"></div>
         <button type="button" onclick="resetToHome()" class="btn-gold w-full py-3 rounded-xl text-sm">العودة للمادة</button>
       </div>
-    </section>
+    </section>  <!-- 3. لوحة تحكم المدير -->
+  <section id="adminView" class="hidden space-y-6">
 
-    <!-- 3. لوحة تحكم المدير -->
-    <section id="adminView" class="hidden space-y-6">
-
-      <div class="card rounded-2xl p-6 border-amber-500/40 bg-gradient-to-l from-slate-900 to-[#0b1120] space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
-          <div>
-            <h2 class="text-xl font-black text-gradient-gold">👑 لوحة تحكم المدير</h2>
-            <p class="text-xs text-slate-400 mt-0.5">إدارة المواد، الطلاب، المحتوى، الأسئلة، والفلاش كارد.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="copyPlatformLink()" class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold">🔗 نسخ الرابط</button>
-            <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-950 text-red-200 border border-red-800 text-xs font-bold">خروج المدير</button>
-          </div>
+    <div class="card rounded-2xl p-6 border-amber-500/40 bg-gradient-to-l from-slate-900 to-[#0b1120] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <h2 class="text-xl font-black text-gradient-gold">👑 لوحة تحكم المدير</h2>
+          <p class="text-xs text-slate-400 mt-0.5">إدارة المواد، الطلاب، المحتوى، الأسئلة، والفلاش كارد.</p>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-3 items-end">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">GitHub Token (للنشر المباشر)</label>
-            <div class="flex gap-2">
-              <input id="ghTokenInput" type="password" placeholder="ghp_..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-              <button type="button" onclick="saveGithubToken()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white">حفظ</button>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">تغيير كلمة مرور المدير</label>
-            <div class="flex gap-2">
-              <input id="adminPasswordEditInput" type="text" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-amber-400 font-bold text-xs" />
-              <button type="button" onclick="updateAdminPasswordLocally()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-black">تحديث</button>
-            </div>
-          </div>
-          <div>
-            <button type="button" id="publishBtn" onclick="publishDirectlyToGitHub()" class="w-full py-2.5 rounded-xl font-black text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20">🚀 نشر جميع التعديلات للطلاب</button>
-          </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyPlatformLink()" class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold">🔗 نسخ الرابط</button>
+          <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-950 text-red-200 border border-red-800 text-xs font-bold">خروج المدير</button>
         </div>
-        <p id="publishStatus" class="text-xs font-bold text-slate-300"></p>
       </div>
 
-      <div class="flex flex-wrap gap-2 bg-slate-950 p-2 rounded-2xl border border-slate-800">
-        <button type="button" id="admTabSubjects" onclick="switchAdminTab('subjects')" class="px-4 py-2 rounded-xl text-xs tab-active">📚 المواد (<span id="admBadgeSubjects">0</span>)</button>
-        <button type="button" id="admTabStudents" onclick="switchAdminTab('students')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">👨‍⚕️ الطلاب (<span id="admBadgeStudents">0</span>)</button>
-        <button type="button" id="admTabSmartFeed" onclick="switchAdminTab('smartfeed')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">⚡ التغذية السريعة</button>
-        <button type="button" id="admTabContent" onclick="switchAdminTab('content')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">🎥 المحاضرات والملفات</button>
-        <button type="button" id="admTabQuestions" onclick="switchAdminTab('questions')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">📝 الأسئلة (<span id="admBadgeQuestions">0</span>)</button>
-        <button type="button" id="admTabFlashcards" onclick="switchAdminTab('flashcards')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">🃏 الفلاش كارد (<span id="admBadgeFlashcards">0</span>)</button>
-        <button type="button" id="admTabAnnouncements" onclick="switchAdminTab('announcements')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">📢 الإعلانات</button>
+      <div class="grid md:grid-cols-3 gap-3 items-end">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">GitHub Token (للنشر المباشر)</label>
+          <div class="flex gap-2">
+            <input id="ghTokenInput" type="password" placeholder="ghp_..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+            <button type="button" onclick="saveGithubToken()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white">حفظ</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">تغيير كلمة مرور المدير</label>
+          <div class="flex gap-2">
+            <input id="adminPasswordEditInput" type="text" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-amber-400 font-bold text-xs" />
+            <button type="button" onclick="updateAdminPasswordLocally()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-slate-950 text-xs font-black">تحديث</button>
+          </div>
+        </div>
+        <div>
+          <button type="button" id="publishBtn" onclick="publishDirectlyToGitHub()" class="w-full py-2.5 rounded-xl font-black text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20">🚀 نشر جميع التعديلات للطلاب</button>
+        </div>
       </div>
+      <p id="publishStatus" class="text-xs font-bold text-slate-300"></p>
+    </div>
 
-      <!-- إدارة المواد -->
-      <div id="adminPaneSubjects" class="card rounded-2xl p-6 space-y-5">
-        <h3 class="text-lg font-extrabold text-amber-400 border-b border-slate-800 pb-3">إضافة مادة جديدة</h3>
-        <form onsubmit="addSubject(event)" class="grid md:grid-cols-4 gap-3 items-end">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">السنة</label>
-            <select id="subYearInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs">
-              <option value="السنة الأولى">السنة الأولى</option>
-              <option value="السنة الثانية">السنة الثانية</option>
-              <option value="السنة الثالثة">السنة الثالثة</option>
-              <option value="السنة الرابعة">السنة الرابعة</option>
-              <option value="السنة الخامسة">السنة الخامسة</option>
-              <option value="السنة السادسة">السنة السادسة</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">الفصل</label>
-            <select id="subSemesterInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs">
-              <option value="الفصل الأول">الفصل الأول</option>
-              <option value="الفصل الثاني">الفصل الثاني</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">اسم المادة</label>
-            <input id="subNameInput" required placeholder="مثال: General Biology" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs" />
-          </div>
-          <button type="submit" class="btn-gold py-2.5 rounded-xl text-xs">+ إضافة المادة</button>
+    <div class="flex flex-wrap gap-2 bg-slate-950 p-2 rounded-2xl border border-slate-800">
+      <button type="button" id="admTabSubjects" onclick="switchAdminTab('subjects')" class="px-4 py-2 rounded-xl text-xs tab-active">📚 المواد (<span id="admBadgeSubjects">0</span>)</button>
+      <button type="button" id="admTabStudents" onclick="switchAdminTab('students')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">👨‍⚕️ الطلاب (<span id="admBadgeStudents">0</span>)</button>
+      <button type="button" id="admTabSmartFeed" onclick="switchAdminTab('smartfeed')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">⚡ التغذية السريعة</button>
+      <button type="button" id="admTabContent" onclick="switchAdminTab('content')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">🎥 المحاضرات والملفات</button>
+      <button type="button" id="admTabQuestions" onclick="switchAdminTab('questions')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">📝 الأسئلة (<span id="admBadgeQuestions">0</span>)</button>
+      <button type="button" id="admTabFlashcards" onclick="switchAdminTab('flashcards')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">🃏 الفلاش كارد (<span id="admBadgeFlashcards">0</span>)</button>
+      <button type="button" id="admTabAnnouncements" onclick="switchAdminTab('announcements')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white">📢 الإعلانات</button>
+    </div>
+
+    <!-- إدارة المواد -->
+    <div id="adminPaneSubjects" class="card rounded-2xl p-6 space-y-5">
+      <h3 class="text-lg font-extrabold text-amber-400 border-b border-slate-800 pb-3">إضافة مادة جديدة</h3>
+      <form onsubmit="addSubject(event)" class="grid md:grid-cols-4 gap-3 items-end">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">السنة</label>
+          <select id="subYearInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs">
+            <option value="السنة الأولى">السنة الأولى</option>
+            <option value="السنة الثانية">السنة الثانية</option>
+            <option value="السنة الثالثة">السنة الثالثة</option>
+            <option value="السنة الرابعة">السنة الرابعة</option>
+            <option value="السنة الخامسة">السنة الخامسة</option>
+            <option value="السنة السادسة">السنة السادسة</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">الفصل</label>
+          <select id="subSemesterInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs">
+            <option value="الفصل الأول">الفصل الأول</option>
+            <option value="الفصل الثاني">الفصل الثاني</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">اسم المادة</label>
+          <input id="subNameInput" required placeholder="مثال: General Biology" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white text-xs" />
+        </div>
+        <button type="submit" class="btn-gold py-2.5 rounded-xl text-xs">+ إضافة المادة</button>
+      </form>
+      <div id="adminSubjectsList" class="grid md:grid-cols-2 gap-4 pt-2"></div>
+    </div>
+
+    <!-- إدارة الطلاب -->
+    <div id="adminPaneStudents" class="hidden card rounded-2xl p-6 border-emerald-500/30 space-y-5">
+      <div class="border-b border-slate-800 pb-4">
+        <h3 class="text-lg font-extrabold text-emerald-400">إضافة طالب وتوليد كود</h3>
+        <form onsubmit="adminCreateStudentDirect(event)" class="grid md:grid-cols-4 gap-3 mt-3 items-end">
+          <input id="admNewStuName" required placeholder="اسم الطالب..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <input id="admNewStuId" required placeholder="الرقم الجامعي..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <select id="admNewStuYear" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+            <option value="السنة الأولى">السنة الأولى</option>
+            <option value="السنة الثانية">السنة الثانية</option>
+            <option value="السنة الثالثة">السنة الثالثة</option>
+            <option value="السنة الرابعة">السنة الرابعة</option>
+            <option value="السنة الخامسة">السنة الخامسة</option>
+            <option value="السنة السادسة">السنة السادسة</option>
+          </select>
+          <button type="submit" class="btn-gold py-2 rounded-xl text-xs">+ إنشاء وتوليد كود</button>
         </form>
-        <div id="adminSubjectsList" class="grid md:grid-cols-2 gap-4 pt-2"></div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-right text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="py-3 px-3">الاسم</th>
+              <th class="py-3 px-3">الرقم</th>
+              <th class="py-3 px-3">السنة</th>
+              <th class="py-3 px-3">الكود</th>
+              <th class="py-3 px-3">التحكم</th>
+            </tr>
+          </thead>
+          <tbody id="adminStudentsTableBody" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- التغذية السريعة -->
+    <div id="adminPaneSmartFeed" class="hidden card rounded-2xl p-6 border-amber-500/40 space-y-6">
+      <div class="border-b border-slate-800 pb-4">
+        <h3 class="text-lg font-black text-gradient-gold">⚡ التغذية السريعة (Bulk Feed)</h3>
+        <p class="text-xs text-slate-400 mt-1">الصق كود JSON أو HTML لإضافة محتوى دفعة واحدة.</p>
       </div>
 
-      <!-- إدارة الطلاب -->
-      <div id="adminPaneStudents" class="hidden card rounded-2xl p-6 border-emerald-500/30 space-y-5">
-        <div class="border-b border-slate-800 pb-4">
-          <h3 class="text-lg font-extrabold text-emerald-400">إضافة طالب وتوليد كود</h3>
-          <form onsubmit="adminCreateStudentDirect(event)" class="grid md:grid-cols-4 gap-3 mt-3 items-end">
-            <input id="admNewStuName" required placeholder="اسم الطالب..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <input id="admNewStuId" required placeholder="الرقم الجامعي..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <select id="admNewStuYear" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
-              <option value="السنة الأولى">السنة الأولى</option>
-              <option value="السنة الثانية">السنة الثانية</option>
-              <option value="السنة الثالثة">السنة الثالثة</option>
-              <option value="السنة الرابعة">السنة الرابعة</option>
-              <option value="السنة الخامسة">السنة الخامسة</option>
-              <option value="السنة السادسة">السنة السادسة</option>
-            </select>
-            <button type="submit" class="btn-gold py-2 rounded-xl text-xs">+ إنشاء وتوليد كود</button>
-          </form>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-right text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-slate-800 text-slate-400">
-                <th class="py-3 px-3">الاسم</th>
-                <th class="py-3 px-3">الرقم</th>
-                <th class="py-3 px-3">السنة</th>
-                <th class="py-3 px-3">الكود</th>
-                <th class="py-3 px-3">التحكم</th>
-              </tr>
-            </thead>
-            <tbody id="adminStudentsTableBody" class="divide-y divide-slate-800"></tbody>
-          </table>
+      <div class="p-4 rounded-2xl bg-slate-950 border border-blue-500/30 space-y-3">
+        <h4 class="text-sm font-extrabold text-blue-400">🌐 استيراد من رابط خارجي</h4>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="smartFeedUrlInput" type="url" placeholder="https://raw.githubusercontent.com/.../feed.json" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs" />
+          <button type="button" onclick="importFromRemoteFeedUrl()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shrink-0">📥 سحب الآن</button>
         </div>
       </div>
 
-      <!-- التغذية السريعة -->
-      <div id="adminPaneSmartFeed" class="hidden card rounded-2xl p-6 border-amber-500/40 space-y-6">
-        <div class="border-b border-slate-800 pb-4">
-          <h3 class="text-lg font-black text-gradient-gold">⚡ التغذية السريعة (Bulk Feed)</h3>
-          <p class="text-xs text-slate-400 mt-1">الصق كود JSON أو HTML لإضافة محتوى دفعة واحدة.</p>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-slate-950 border border-blue-500/30 space-y-3">
-          <h4 class="text-sm font-extrabold text-blue-400">🌐 استيراد من رابط خارجي</h4>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="smartFeedUrlInput" type="url" placeholder="https://raw.githubusercontent.com/.../feed.json" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs" />
-            <button type="button" onclick="importFromRemoteFeedUrl()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shrink-0">📥 سحب الآن</button>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="p-4 rounded-2xl bg-slate-950 border border-emerald-500/30 space-y-3">
-            <h4 class="text-sm font-extrabold text-emerald-400">📁 تغذية المواد والمحاضرات والملفات</h4>
-            <textarea id="bulkContentJsonInput" rows="6" placeholder='الصق كود JSON هنا...' class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white font-mono text-xs ltr-text focus:outline-none focus:border-emerald-500"></textarea>
-            <button type="button" onclick="processBulkContentFeed()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">⚡ إضافة الكل</button>
-          </div>
-
-          <div class="p-4 rounded-2xl bg-slate-950 border border-amber-500/30 space-y-3">
-            <h4 class="text-sm font-extrabold text-amber-400">📝 تغذية الأسئلة</h4>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">المادة (اختياري)</label>
-                <select id="bulkQSubjectSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-xs"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-400 mb-1">اسم النموذج</label>
-                <input id="bulkQDefaultModel" placeholder="Model 1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-xs" />
-              </div>
-            </div>
-            <textarea id="bulkQuestionsJsonInput" rows="4" placeholder='الصق كود JSON للأسئلة...' class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white font-mono text-xs ltr-text focus:outline-none focus:border-amber-500"></textarea>
-            <button type="button" onclick="processBulkQuestionsFeed()" class="btn-gold w-full py-2.5 rounded-xl text-xs">⚡ إضافة الكل</button>
-          </div>
-        </div>
-
-        <!-- تغذية الفلاش كارد -->
-        <div class="p-4 rounded-2xl bg-slate-950 border border-purple-500/30 space-y-3">
-          <h4 class="text-sm font-extrabold text-purple-400">🃏 تغذية الفلاش كارد (مصطلحات طبية)</h4>
-          <div class="grid md:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">المادة المستهدفة</label>
-              <select id="bulkFlashSubjectSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">التصنيف الافتراضي (اختياري)</label>
-              <input id="bulkFlashDefaultCategory" placeholder="مثال: Cell Biology" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            </div>
-          </div>
-          <textarea id="bulkFlashcardsJsonInput" rows="6" placeholder='[{"term":"Mitochondria","definition":"Powerhouse of the cell","arabic":"الميتوكوندريا","category":"Cell Biology"}]' class="w-full bg-slate-900 border border-purple-700/50 rounded-xl p-3 text-white font-mono text-xs ltr-text focus:outline-none focus:border-purple-500"></textarea>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <button type="button" onclick="processBulkFlashcardsJSON()" class="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black">🃏 إضافة من JSON</button>
-            <button type="button" onclick="document.getElementById('bulkFlashHtmlFile').click()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black">📄 رفع من ملف HTML</button>
-            <input id="bulkFlashHtmlFile" type="file" accept=".html,.htm" onchange="processBulkFlashcardsHTML(event)" class="hidden" />
-          </div>
-          <p class="text-[11px] text-slate-500">صيغة JSON: [{"term":"...","definition":"...","arabic":"...","category":"..."}]</p>
-          <p class="text-[11px] text-slate-500">صيغة HTML: أي ملف HTML فيه بطاقات — سأحلله تلقائياً.</p>
-        </div>
-      </div>
-
-      <!-- المحاضرات والملفات -->
-      <div id="adminPaneContent" class="hidden card rounded-2xl p-6 space-y-6">
-        <div class="grid md:grid-cols-2 gap-6">
-          <form onsubmit="addLecture(event)" class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-            <h4 class="font-extrabold text-amber-400 text-sm">🎥 إضافة محاضرة</h4>
-            <select id="lecSubjectSelect" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
-            <input id="lecTitleInput" required placeholder="عنوان المحاضرة" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <input id="lecUrlInput" type="url" required placeholder="https://..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <button type="submit" class="btn-gold w-full py-2 rounded-xl text-xs">+ إضافة المحاضرة</button>
-          </form>
-          <form onsubmit="addStudyFile(event)" class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-            <h4 class="font-extrabold text-emerald-400 text-sm">📁 إضافة ملف</h4>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="fileSubjectSelect" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
-              <select id="fileCategorySelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
-                <option value="تلاخيص">تلاخيص</option>
-                <option value="شباتر">شباتر</option>
-                <option value="شروحات">شروحات</option>
-              </select>
-            </div>
-            <input id="fileTitleInput" required placeholder="اسم الملف" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <input id="fileUrlInput" type="url" required placeholder="https://..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <button type="submit" class="w-full py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">+ إضافة الملف</button>
-          </form>
-        </div>
-        <div class="grid md:grid-cols-2 gap-6 pt-2">
-          <div><h4 class="font-bold text-sm text-white mb-2">المحاضرات</h4><div id="adminLecturesList" class="space-y-2 max-h-64 overflow-y-auto"></div></div>
-          <div><h4 class="font-bold text-sm text-white mb-2">الملفات</h4><div id="adminFilesList" class="space-y-2 max-h-64 overflow-y-auto"></div></div>
-        </div>
-      </div>
-
-      <!-- الأسئلة -->
-      <div id="adminPaneQuestions" class="hidden card rounded-2xl p-6 space-y-5">
-        <h3 class="text-lg font-extrabold text-amber-400 border-b border-slate-800 pb-3">إضافة سؤال</h3>
-        <form onsubmit="addQuestion(event)" class="space-y-4">
-          <div class="grid md:grid-cols-3 gap-4">
-            <select id="qSubjectSelect" required class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
-            <input id="qModel" required placeholder="اسم النموذج" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <select id="qCorrect" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
-              <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
-            </select>
-          </div>
-          <textarea id="qText" required rows="2" placeholder="نص السؤال..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"></textarea>
-          <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <label class="block text-xs font-bold text-amber-400">🖼️ صورة (اختياري)</label>
-            <div class="grid md:grid-cols-2 gap-3">
-              <input id="qImageFile" type="file" accept="image/*" onchange="handleQuestionImageUpload(event)" class="w-full text-xs text-slate-300 file:ml-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-amber-400" />
-              <input id="qImageUrl" type="url" oninput="previewImageUrlInput()" placeholder="أو رابط صورة https://..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white text-xs" />
-            </div>
-            <div id="adminImagePreviewBox" class="hidden flex items-center gap-3 pt-2">
-              <img id="adminImagePreview" src="" class="h-14 w-20 object-cover rounded-lg border border-slate-600" />
-              <button type="button" onclick="clearAdminQuestionImage()" class="text-xs px-2.5 py-1 rounded bg-red-900/60 text-red-200">إزالة</button>
-            </div>
-          </div>
-          <div class="grid md:grid-cols-2 gap-3">
-            <input id="opt0" required placeholder="A" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <input id="opt1" required placeholder="B" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <input id="opt2" required placeholder="C" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-            <input id="opt3" required placeholder="D" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-          </div>
-          <textarea id="qExp" required rows="2" placeholder="التفسير..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></textarea>
-          <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs">+ إضافة السؤال</button>
-        </form>
-        <div class="pt-4 border-t border-slate-800">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="font-bold text-sm text-white">الأسئلة (<span id="adminQCount">0</span>)</h4>
-            <button type="button" onclick="clearAllQuestionsConfirm()" class="text-xs px-3 py-1 rounded bg-red-950 text-red-300 border border-red-800">حذف الكل</button>
-          </div>
-          <div id="adminQuestionsList" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
-        </div>
-      </div>
-
-      <!-- الفلاش كارد -->
-      <div id="adminPaneFlashcards" class="hidden card rounded-2xl p-6 border-purple-500/30 space-y-5">
-        <div class="border-b border-slate-800 pb-3">
-          <h3 class="text-lg font-extrabold text-purple-400">🃏 إدارة الفلاش كارد</h3>
-          <p class="text-xs text-slate-400 mt-0.5">أضف مصطلحات طبية لكل مادة. الطلاب يشوفونها كبطاقات تفاعلية.</p>
-        </div>
-        <form onsubmit="addFlashcardManual(event)" class="grid md:grid-cols-2 gap-3">
-          <select id="fcSubjectSelect" required class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
-          <input id="fcCategoryInput" placeholder="التصنيف (اختياري)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-          <input id="fcTermInput" required placeholder="المصطلح (Term)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs ltr-text" />
-          <input id="fcArabicInput" placeholder="الترجمة العربية (اختياري)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
-          <textarea id="fcDefinitionInput" required rows="2" placeholder="التعريف (Definition)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs ltr-text md:col-span-2"></textarea>
-          <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs md:col-span-2">+ إضافة المصطلح</button>
-        </form>
-        <div class="pt-4 border-t border-slate-800">
-          <div class="flex items-center justify-between mb-3">
-            <h4 class="font-bold text-sm text-white">المصطلحات (<span id="adminFCCount">0</span>)</h4>
-            <button type="button" onclick="clearAllFlashcardsConfirm()" class="text-xs px-3 py-1 rounded bg-red-950 text-red-300 border border-red-800">حذف الكل</button>
-          </div>
-          <div id="adminFlashcardsList" class="space-y-2 max-h-96 overflow-y-auto"></div>
-        </div>
-      </div>
-
-      <!-- الإعلانات -->
-      <div id="adminPaneAnnouncements" class="hidden card rounded-2xl p-6 space-y-5">
-        <h3 class="text-lg font-extrabold text-amber-400 border-b border-slate-800 pb-3">الإعلانات والاستعلامات</h3>
-        <form onsubmit="addAnnouncement(event)" class="flex flex-col sm:flex-row gap-3">
-          <input id="annTextInput" required placeholder="اكتب الإعلان..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-xs" />
-          <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs shrink-0">+ نشر</button>
-        </form>
+      <div class="grid md:grid-cols-2 gap-6">
         <div class="p-4 rounded-2xl bg-slate-950 border border-emerald-500/30 space-y-3">
-          <h4 class="text-sm font-extrabold text-emerald-400">📲 رابط قناة الواتساب الرسمية</h4>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="whatsappChannelUrlInput" type="url" placeholder="https://whatsapp.com/channel/..." class="flex-1 bg-slate-900 border border-emerald-700/50 rounded-xl px-3.5 py-2.5 text-white text-xs" />
-            <button type="button" onclick="saveWhatsappChannel()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0">💾 حفظ</button>
+          <h4 class="text-sm font-extrabold text-emerald-400">📁 تغذية المواد والمحاضرات والملفات</h4>
+          <textarea id="bulkContentJsonInput" rows="6" placeholder='الصق كود JSON هنا...' class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white font-mono text-xs ltr-text focus:outline-none focus:border-emerald-500"></textarea>
+          <button type="button" onclick="processBulkContentFeed()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">⚡ إضافة الكل</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-950 border border-amber-500/30 space-y-3">
+          <h4 class="text-sm font-extrabold text-amber-400">📝 تغذية الأسئلة</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">المادة (اختياري)</label>
+              <select id="bulkQSubjectSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-xs"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">اسم النموذج</label>
+              <input id="bulkQDefaultModel" placeholder="Model 1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <textarea id="bulkQuestionsJsonInput" rows="4" placeholder='الصق كود JSON للأسئلة...' class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-white font-mono text-xs ltr-text focus:outline-none focus:border-amber-500"></textarea>
+          <button type="button" onclick="processBulkQuestionsFeed()" class="btn-gold w-full py-2.5 rounded-xl text-xs">⚡ إضافة الكل</button>
+        </div>
+      </div>
+
+      <!-- تغذية الفلاش كارد -->
+      <div class="p-4 rounded-2xl bg-slate-950 border border-purple-500/30 space-y-3">
+        <h4 class="text-sm font-extrabold text-purple-400">🃏 تغذية الفلاش كارد (مصطلحات طبية)</h4>
+        <div class="grid md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">المادة المستهدفة</label>
+            <select id="bulkFlashSubjectSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">التصنيف الافتراضي (اختياري)</label>
+            <input id="bulkFlashDefaultCategory" placeholder="مثال: Cell Biology" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
           </div>
         </div>
-        <div id="adminAnnouncementsList" class="space-y-2"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- نافذة كلمة مرور المدير -->
-  <div id="adminModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-    <div class="card rounded-2xl p-6 max-w-sm w-full border-amber-500/30">
-      <h3 class="text-lg font-black text-amber-400 mb-1">دخول إدارة المنصة</h3>
-      <p class="text-xs text-slate-400 mb-4">أدخل كلمة مرور المدير:</p>
-      <input id="adminPassInput" type="password" placeholder="كلمة المرور" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white mb-4 focus:outline-none focus:border-amber-500" onkeypress="if(event.key==='Enter')checkAdminLogin()" />
-      <div class="flex gap-2">
-        <button type="button" onclick="checkAdminLogin()" class="btn-gold flex-1 py-2.5 rounded-xl text-xs">دخول</button>
-        <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- زر المترجم العائم -->
-  <button id="translatorFab" onclick="toggleTranslator()" title="المترجم">🌐</button>
-  <div id="translatorPanel" class="glass-strong">
-    <div class="flex items-center justify-between mb-3">
-      <h4 class="text-sm font-black text-gradient-blue">🌐 المترجم</h4>
-      <button onclick="toggleTranslator()" class="text-slate-400 hover:text-white text-xs">✕</button>
-    </div>
-    <div class="space-y-3">
-      <div class="flex gap-2">
-        <button onclick="translatePanelMode('online')" id="trModeOnline" class="flex-1 py-1.5 rounded-lg text-xs font-bold tab-active">أونلاين</button>
-        <button onclick="translatePanelMode('offline')" id="trModeOffline" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">قاموس محلي</button>
-      </div>
-      <div id="trOnlineBox" class="space-y-2">
-        <textarea id="trInputText" rows="3" placeholder="اكتب النص هنا..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></textarea>
-        <div class="flex gap-2">
-          <button onclick="translateText('ar','en')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white">عربي → EN</button>
-          <button onclick="translateText('en','ar')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">EN → عربي</button>
+        <textarea id="bulkFlashcardsJsonInput" rows="6" placeholder='[{"term":"Mitochondria","definition":"Powerhouse of the cell","arabic":"الميتوكوندريا","category":"Cell Biology"}]' class="w-full bg-slate-900 border border-purple-700/50 rounded-xl p-3 text-white font-mono text-xs ltr-text focus:outline-none focus:border-purple-500"></textarea>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" onclick="processBulkFlashcardsJSON()" class="flex-1 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black">🃏 إضافة من JSON</button>
+          <button type="button" onclick="document.getElementById('bulkFlashHtmlFile').click()" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black">📄 رفع من ملف HTML</button>
+          <input id="bulkFlashHtmlFile" type="file" accept=".html,.htm" onchange="processBulkFlashcardsHTML(event)" class="hidden" />
         </div>
-        <div id="trResultBox" class="hidden p-3 rounded-xl bg-slate-950 border border-blue-700/50 text-sm text-white"></div>
-      </div>
-      <div id="trOfflineBox" class="hidden space-y-2">
-        <input id="trOfflineSearch" type="text" oninput="searchOfflineDictionary(this.value)" placeholder="ابحث عن مصطلح..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs ltr-text" />
-        <div id="trOfflineResults" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+        <p class="text-[11px] text-slate-500">صيغة JSON: [{"term":"...","definition":"...","arabic":"...","category":"..."}]</p>
+        <p class="text-[11px] text-slate-500">صيغة HTML: أي ملف HTML فيه بطاقات — سأحلله تلقائياً.</p>
       </div>
     </div>
+
+    <!-- المحاضرات والملفات -->
+    <div id="adminPaneContent" class="hidden card rounded-2xl p-6 space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <form onsubmit="addLecture(event)" class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+          <h4 class="font-extrabold text-amber-400 text-sm">🎥 إضافة محاضرة</h4>
+          <select id="lecSubjectSelect" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
+          <input id="lecTitleInput" required placeholder="عنوان المحاضرة" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <input id="lecUrlInput" type="url" required placeholder="https://..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <button type="submit" class="btn-gold w-full py-2 rounded-xl text-xs">+ إضافة المحاضرة</button>
+        </form>
+        <form onsubmit="addStudyFile(event)" class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+          <h4 class="font-extrabold text-emerald-400 text-sm">📁 إضافة ملف</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="fileSubjectSelect" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
+            <select id="fileCategorySelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+              <option value="تلاخيص">تلاخيص</option>
+              <option value="شباتر">شباتر</option>
+              <option value="شروحات">شروحات</option>
+            </select>
+          </div>
+          <input id="fileTitleInput" required placeholder="اسم الملف" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <input id="fileUrlInput" type="url" required placeholder="https://..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <button type="submit" class="w-full py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">+ إضافة الملف</button>
+        </form>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6 pt-2">
+        <div><h4 class="font-bold text-sm text-white mb-2">المحاضرات</h4><div id="adminLecturesList" class="space-y-2 max-h-64 overflow-y-auto"></div></div>
+        <div><h4 class="font-bold text-sm text-white mb-2">الملفات</h4><div id="adminFilesList" class="space-y-2 max-h-64 overflow-y-auto"></div></div>
+      </div>
+    </div>
+
+    <!-- الأسئلة -->
+    <div id="adminPaneQuestions" class="hidden card rounded-2xl p-6 space-y-5">
+      <h3 class="text-lg font-extrabold text-amber-400 border-b border-slate-800 pb-3">إضافة سؤال</h3>
+      <form onsubmit="addQuestion(event)" class="space-y-4">
+        <div class="grid md:grid-cols-3 gap-4">
+          <select id="qSubjectSelect" required class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
+          <input id="qModel" required placeholder="اسم النموذج" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <select id="qCorrect" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs">
+            <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+          </select>
+        </div>
+        <textarea id="qText" required rows="2" placeholder="نص السؤال..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-sm"></textarea>
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+          <label class="block text-xs font-bold text-amber-400">🖼️ صورة (اختياري)</label>
+          <div class="grid md:grid-cols-2 gap-3">
+            <input id="qImageFile" type="file" accept="image/*" onchange="handleQuestionImageUpload(event)" class="w-full text-xs text-slate-300 file:ml-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-amber-400" />
+            <input id="qImageUrl" type="url" oninput="previewImageUrlInput()" placeholder="أو رابط صورة https://..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white text-xs" />
+          </div>
+          <div id="adminImagePreviewBox" class="hidden flex items-center gap-3 pt-2">
+            <img id="adminImagePreview" src="" class="h-14 w-20 object-cover rounded-lg border border-slate-600" />
+            <button type="button" onclick="clearAdminQuestionImage()" class="text-xs px-2.5 py-1 rounded bg-red-900/60 text-red-200">إزالة</button>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3">
+          <input id="opt0" required placeholder="A" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <input id="opt1" required placeholder="B" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <input id="opt2" required placeholder="C" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+          <input id="opt3" required placeholder="D" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+        </div>
+        <textarea id="qExp" required rows="2" placeholder="التفسير..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></textarea>
+        <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs">+ إضافة السؤال</button>
+      </form>
+      <div class="pt-4 border-t border-slate-800">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-bold text-sm text-white">الأسئلة (<span id="adminQCount">0</span>)</h4>
+          <button type="button" onclick="clearAllQuestionsConfirm()" class="text-xs px-3 py-1 rounded bg-red-950 text-red-300 border border-red-800">حذف الكل</button>
+        </div>
+        <div id="adminQuestionsList" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- الفلاش كارد -->
+    <div id="adminPaneFlashcards" class="hidden card rounded-2xl p-6 border-purple-500/30 space-y-5">
+      <div class="border-b border-slate-800 pb-3">
+        <h3 class="text-lg font-extrabold text-purple-400">🃏 إدارة الفلاش كارد</h3>
+        <p class="text-xs text-slate-400 mt-0.5">أضف مصطلحات طبية لكل مادة. الطلاب يشوفونها كبطاقات تفاعلية.</p>
+      </div>
+      <form onsubmit="addFlashcardManual(event)" class="grid md:grid-cols-2 gap-3">
+        <select id="fcSubjectSelect" required class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></select>
+        <input id="fcCategoryInput" placeholder="التصنيف (اختياري)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+        <input id="fcTermInput" required placeholder="المصطلح (Term)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs ltr-text" />
+        <input id="fcArabicInput" placeholder="الترجمة العربية (اختياري)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs" />
+        <textarea id="fcDefinitionInput" required rows="2" placeholder="التعريف (Definition)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs ltr-text md:col-span-2"></textarea>
+        <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs md:col-span-2">+ إضافة المصطلح</button>
+      </form>
+      <div class="pt-4 border-t border-slate-800">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-bold text-sm text-white">المصطلحات (<span id="adminFCCount">0</span>)</h4>
+          <button type="button" onclick="clearAllFlashcardsConfirm()" class="text-xs px-3 py-1 rounded bg-red-950 text-red-300 border border-red-800">حذف الكل</button>
+        </div>
+        <div id="adminFlashcardsList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- الإعلانات -->
+    <div id="adminPaneAnnouncements" class="hidden card rounded-2xl p-6 space-y-5">
+      <h3 class="text-lg font-extrabold text-amber-400 border-b border-slate-800 pb-3">الإعلانات والاستعلامات</h3>
+      <form onsubmit="addAnnouncement(event)" class="flex flex-col sm:flex-row gap-3">
+        <input id="annTextInput" required placeholder="اكتب الإعلان..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-xs" />
+        <button type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs shrink-0">+ نشر</button>
+      </form>
+      <div class="p-4 rounded-2xl bg-slate-950 border border-emerald-500/30 space-y-3">
+        <h4 class="text-sm font-extrabold text-emerald-400">📲 رابط قناة الواتساب الرسمية</h4>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="whatsappChannelUrlInput" type="url" placeholder="https://whatsapp.com/channel/..." class="flex-1 bg-slate-900 border border-emerald-700/50 rounded-xl px-3.5 py-2.5 text-white text-xs" />
+          <button type="button" onclick="saveWhatsappChannel()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0">💾 حفظ</button>
+        </div>
+      </div>
+      <div id="adminAnnouncementsList" class="space-y-2"></div>
+    </div>
+  </section>
+</main>
+
+<!-- نافذة كلمة مرور المدير -->
+<div id="adminModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+  <div class="card rounded-2xl p-6 max-w-sm w-full border-amber-500/30">
+    <h3 class="text-lg font-black text-amber-400 mb-1">دخول إدارة المنصة</h3>
+    <p class="text-xs text-slate-400 mb-4">أدخل كلمة مرور المدير:</p>
+    <input id="adminPassInput" type="password" placeholder="كلمة المرور" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white mb-4 focus:outline-none focus:border-amber-500" onkeypress="if(event.key==='Enter')checkAdminLogin()" />
+    <div class="flex gap-2">
+      <button type="button" onclick="checkAdminLogin()" class="btn-gold flex-1 py-2.5 rounded-xl text-xs">دخول</button>
+      <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">إلغاء</button>
+    </div>
   </div>
+</div>
 
-  <script>
-    // ============ الإعدادات العامة ============
-    let ADMIN_PASSWORD = "malek2026";
-    const GITHUB_OWNER = "nassarmalek833-ctrl";
-    const GITHUB_REPO = "Malek-Medical-";
-    const GITHUB_FILE_PATH = "index.html";
-    const STORAGE_KEY = "malik_platform_data_v2";
-    const SETTINGS_KEY = "malik_platform_settings_v2";
+<!-- زر المترجم العائم -->
+<button id="translatorFab" onclick="toggleTranslator()" title="المترجم">🌐</button>
+<div id="translatorPanel" class="glass-strong">
+  <div class="flex items-center justify-between mb-3">
+    <h4 class="text-sm font-black text-gradient-blue">🌐 المترجم</h4>
+    <button onclick="toggleTranslator()" class="text-slate-400 hover:text-white text-xs">✕</button>
+  </div>
+  <div class="space-y-3">
+    <div class="flex gap-2">
+      <button onclick="translatePanelMode('online')" id="trModeOnline" class="flex-1 py-1.5 rounded-lg text-xs font-bold tab-active">أونلاين</button>
+      <button onclick="translatePanelMode('offline')" id="trModeOffline" class="flex-1 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">قاموس محلي</button>
+    </div>
+    <div id="trOnlineBox" class="space-y-2">
+      <textarea id="trInputText" rows="3" placeholder="اكتب النص هنا..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs"></textarea>
+      <div class="flex gap-2">
+        <button onclick="translateText('ar','en')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white">عربي → EN</button>
+        <button onclick="translateText('en','ar')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">EN → عربي</button>
+      </div>
+      <div id="trResultBox" class="hidden p-3 rounded-xl bg-slate-950 border border-blue-700/50 text-sm text-white"></div>
+    </div>
+    <div id="trOfflineBox" class="hidden space-y-2">
+      <input id="trOfflineSearch" type="text" oninput="searchOfflineDictionary(this.value)" placeholder="ابحث عن مصطلح..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs ltr-text" />
+      <div id="trOfflineResults" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+</div><script>
+  // ============ الإعدادات العامة ============
+  let ADMIN_PASSWORD = "malek2026";
+  const GITHUB_OWNER = "nassarmalek833-ctrl";
+  const GITHUB_REPO = "Malek-Medical-";
+  const GITHUB_FILE_PATH = "index.html";
+  const STORAGE_KEY = "malik_platform_data_v2";
+  const SETTINGS_KEY = "malik_platform_settings_v2";
 
-    // ============ البيانات الافتراضية ============
-    const DEFAULT_PAYMENT_CONFIG = {
-      bankName: "البنك العربي / المحفظة الإلكترونية",
-      accountHolder: "مالك نصار",
-      accountNumber: "PS00ARAB0000000000000",
-      phoneNumber: "0590000000",
-      whatsappChannel: ""
-    };
+  // ============ البيانات الافتراضية ============
+  const DEFAULT_PAYMENT_CONFIG = {
+    bankName: "البنك العربي / المحفظة الإلكترونية",
+    accountHolder: "مالك نصار",
+    accountNumber: "PS00ARAB0000000000000",
+    phoneNumber: "0590000000",
+    whatsappChannel: ""
+  };
 
-    const DEFAULT_STUDENTS = [
-      { name: "مالك وائل نصار", studentId: "20260032", year: "السنة الأولى", code: "MED-7202", approved: true, results: [] }
-    ];
+  const DEFAULT_STUDENTS = [
+    { name: "مالك وائل نصار", studentId: "20260032", year: "السنة الأولى", code: "MED-7202", approved: true, results: [] }
+  ];
 
-    const DEFAULT_ANNOUNCEMENTS = [
-      { id: "ann1", text: "أهلاً بكم في منصة المالك الطبية! جميع المواد والاختبارات مجانية بالكامل 🎉", date: "2026" },
-      { id: "ann2", text: "تم تفعيل الفلاش كارد للمصطلحات الطبية — جربها من تبويب كل مادة!", date: "2026" }
-    ];
+  const DEFAULT_ANNOUNCEMENTS = [
+    { id: "ann1", text: "أهلاً بكم في منصة المالك الطبية! جميع المواد والاختبارات مجانية بالكامل 🎉", date: "2026" },
+    { id: "ann2", text: "تم تفعيل الفلاش كارد للمصطلحات الطبية — جربها من تبويب كل مادة!", date: "2026" }
+  ];
 
-    const DEFAULT_SUBJECTS = [
-      { id: "general-biology", year: "السنة الأولى", semester: "الفصل الأول", name: "أحياء عامة (General Biology)" },
-      { id: "general-chemistry", year: "السنة الأولى", semester: "الفصل الأول", name: "كيمياء عامة" },
-      { id: "organic_chemistry_2026", year: "السنة الأولى", semester: "الفصل الأول", name: "كيمياء عضوية" },
-      { id: "physics", year: "السنة الأولى", semester: "الفصل الأول", name: "الفيزياء الطبية (Medical Physics)" },
-      { id: "first-aid", year: "السنة الأولى", semester: "الفصل الأول", name: "اسعافات اولية" }
-    ];
+  const DEFAULT_SUBJECTS = [
+    { id: "general-biology", year: "السنة الأولى", semester: "الفصل الأول", name: "أحياء عامة (General Biology)" },
+    { id: "general-chemistry", year: "السنة الأولى", semester: "الفصل الأول", name: "كيمياء عامة" },
+    { id: "organic_chemistry_2026", year: "السنة الأولى", semester: "الفصل الأول", name: "كيمياء عضوية" },
+    { id: "physics", year: "السنة الأولى", semester: "الفصل الأول", name: "الفيزياء الطبية (Medical Physics)" },
+    { id: "first-aid", year: "السنة الأولى", semester: "الفصل الأول", name: "اسعافات اولية" }
+  ];
 
-    const DEFAULT_LECTURES = [
-      { id: "lec1", subjectId: "general-biology", title: "رابط جميع المحاضرات", url: "https://youtube.com/playlist?list=PLYMX9dSS8mGTRl3qBw_PRJDONnein4dVY" }
-    ];
+  const DEFAULT_LECTURES = [
+    { id: "lec1", subjectId: "general-biology", title: "رابط جميع المحاضرات", url: "https://youtube.com/playlist?list=PLYMX9dSS8mGTRl3qBw_PRJDONnein4dVY" }
+  ];
 
-    const DEFAULT_FILES = [];
+  const DEFAULT_FILES = [];
 
-    // أسئلة مختصرة (بدل الضخمة) + أكملنا الناقص
-    const DEFAULT_QUESTIONS = [
-      { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 1 (T/F)", text: "Binding of phosphate to (C-5') atom of pentose is the most prevalent form in biological systems and the one found in DNA but not RNA.", options: ["True","False","Only in prokaryotic RNA","Depends on pH"], correct: 1, explanation: "False. Found in BOTH DNA and RNA." },
-      { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 1 (T/F)", text: "Mutarotation is the direct interconversion of α and β anomers of monosaccharide in aqueous solution.", options: ["True","False","Only in non-aqueous","No ring opening"], correct: 1, explanation: "False. Occurs via open-chain intermediate." },
-      { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 1 (T/F)", text: "All amino acids except glycine contain at least one symmetric carbon and are optically active.", options: ["True","False","Glycine has 2 chiral carbons","None optically active"], correct: 1, explanation: "False. Asymmetric (chiral) carbon." },
-      { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 2 (MCQ)", text: "Cyclic stereoisomers differing only at the anomeric carbon (C-1) are called:", options: ["isomers","anomers","enantiomers","Racemic mixture"], correct: 1, explanation: "Anomers (α and β)." },
-      { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "What is the element associated with thyroid hormone?", options: ["I","Li","Pt","Bi"], correct: 0, explanation: "Iodine (I) — essential for T3/T4." },
-      { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Copper is important for which functions?", options: ["Enzyme function and iron metabolism","Radioactivity","Mood stabilization","MRI contrast"], correct: 0, explanation: "Cu acts as cofactor and supports iron metabolism." },
-      { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Calcium is essential for what?", options: ["PET imaging","Muscle contraction","Mood stabilization","MRI contrast"], correct: 1, explanation: "Ca is vital for muscle contraction." },
-      { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Iron is essential for the formation of what?", options: ["Bile","Antibodies only","Thyroxine only","Hemoglobin"], correct: 3, explanation: "Fe is a core component of hemoglobin." },
-      { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Gadolinium-based agents are mainly used as what?", options: ["MRI contrast agents","Antacids","Antidiarrheal drugs","Hemoglobin components"], correct: 0, explanation: "Gd-based agents are MRI contrast agents." },
-      { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Lithium is mainly used to treat which condition?", options: ["Rheumatoid arthritis","Thyroid cancer","Bipolar disorder","Anemia"], correct: 2, explanation: "Li salts are mood stabilizers for bipolar disorder." },
-      { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Approximately how many elements are synthetic or artificial?", options: ["10","24","60","94"], correct: 1, explanation: "About 24 elements are synthetic." }
-    ];
+  const DEFAULT_QUESTIONS = [
+    { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 1 (T/F)", text: "Binding of phosphate to (C-5') atom of pentose is the most prevalent form in biological systems and the one found in DNA but not RNA.", options: ["True","False","Only in prokaryotic RNA","Depends on pH"], correct: 1, explanation: "False. Found in BOTH DNA and RNA." },
+    { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 1 (T/F)", text: "Mutarotation is the direct interconversion of α and β anomers of monosaccharide in aqueous solution.", options: ["True","False","Only in non-aqueous","No ring opening"], correct: 1, explanation: "False. Occurs via open-chain intermediate." },
+    { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 1 (T/F)", text: "All amino acids except glycine contain at least one symmetric carbon and are optically active.", options: ["True","False","Glycine has 2 chiral carbons","None optically active"], correct: 1, explanation: "False. Asymmetric (chiral) carbon." },
+    { subjectId: "general-biology", model: "Midterm Exam 2022 - Part 2 (MCQ)", text: "Cyclic stereoisomers differing only at the anomeric carbon (C-1) are called:", options: ["isomers","anomers","enantiomers","Racemic mixture"], correct: 1, explanation: "Anomers (α and β)." },
+    { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "What is the element associated with thyroid hormone?", options: ["I","Li","Pt","Bi"], correct: 0, explanation: "Iodine (I) — essential for T3/T4." },
+    { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Copper is important for which functions?", options: ["Enzyme function and iron metabolism","Radioactivity","Mood stabilization","MRI contrast"], correct: 0, explanation: "Cu acts as cofactor and supports iron metabolism." },
+    { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Calcium is essential for what?", options: ["PET imaging","Muscle contraction","Mood stabilization","MRI contrast"], correct: 1, explanation: "Ca is vital for muscle contraction." },
+    { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Iron is essential for the formation of what?", options: ["Bile","Antibodies only","Thyroxine only","Hemoglobin"], correct: 3, explanation: "Fe is a core component of hemoglobin." },
+    { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Gadolinium-based agents are mainly used as what?", options: ["MRI contrast agents","Antacids","Antidiarrheal drugs","Hemoglobin components"], correct: 0, explanation: "Gd-based agents are MRI contrast agents." },
+    { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Lithium is mainly used to treat which condition?", options: ["Rheumatoid arthritis","Thyroid cancer","Bipolar disorder","Anemia"], correct: 2, explanation: "Li salts are mood stabilizers for bipolar disorder." },
+    { subjectId: "general-chemistry", model: "Problem Set 1 - Part A", text: "Approximately how many elements are synthetic or artificial?", options: ["10","24","60","94"], correct: 1, explanation: "About 24 elements are synthetic." }
+  ];
 
-    // الفلاش كارد — فاضي (المدير يضيف)
-    const DEFAULT_FLASHCARDS = [];
+  // الفلاش كارد — فاضي (المدير يضيف)
+  const DEFAULT_FLASHCARDS = [];
 
-    // القاموس المحلي (قاموس بسيط للمصطلحات الطبية)
-    const OFFLINE_DICTIONARY = [
-      { en: "Cell", ar: "خلية" },
-      { en: "Nucleus", ar: "نواة" },
-      { en: "Mitochondria", ar: "ميتوكوندريا" },
-      { en: "Ribosome", ar: "ريبوسوم" },
-      { en: "Membrane", ar: "غشاء" },
-      { en: "Protein", ar: "بروتين" },
-      { en: "Enzyme", ar: "إنزيم" },
-      { en: "DNA", ar: "الحمض النووي" },
-      { en: "RNA", ar: "الحمض النووي الريبوزي" },
-      { en: "Gene", ar: "جين" },
-      { en: "Chromosome", ar: "كروموسوم" },
-      { en: "Metabolism", ar: "الأيض" },
-      { en: "Hormone", ar: "هرمون" },
-      { en: "Antibody", ar: "جسم مضاد" },
-      { en: "Bacteria", ar: "بكتيريا" },
-      { en: "Virus", ar: "فيروس" },
-      { en: "Protein synthesis", ar: "تخليق البروتين" },
-      { en: "Amino acid", ar: "حمض أميني" },
-      { en: "Fatty acid", ar: "حمض دهني" },
-      { en: "Glucose", ar: "جلوكوز" },
-      { en: "pH", ar: "درجة الحموضة" },
-      { en: "Buffer", ar: "محلول منظم" },
-      { en: "Acid", ar: "حمض" },
-      { en: "Base", ar: "قاعدة" },
-      { en: "Atom", ar: "ذرة" },
-      { en: "Molecule", ar: "جزيء" },
-      { en: "Ion", ar: "أيون" },
-      { en: "Covalent bond", ar: "رابطة تساهمية" },
-      { en: "Hydrogen bond", ar: "رابطة هيدروجينية" },
-      { en: "Solution", ar: "محلول" },
-      { en: "Osmosis", ar: "التناضح" },
-      { en: "Diffusion", ar: "الانتشار" },
-      { en: "Energy", ar: "طاقة" },
-      { en: "ATP", ar: "أدينوسين ثلاثي الفوسفات" },
-      { en: "Respiration", ar: "التنفس" }
-    ];
+  // القاموس المحلي (قاموس بسيط للمصطلحات الطبية)
+  const OFFLINE_DICTIONARY = [
+    { en: "Cell", ar: "خلية" },
+    { en: "Nucleus", ar: "نواة" },
+    { en: "Mitochondria", ar: "ميتوكوندريا" },
+    { en: "Ribosome", ar: "ريبوسوم" },
+    { en: "Membrane", ar: "غشاء" },
+    { en: "Protein", ar: "بروتين" },
+    { en: "Enzyme", ar: "إنزيم" },
+    { en: "DNA", ar: "الحمض النووي" },
+    { en: "RNA", ar: "الحمض النووي الريبوزي" },
+    { en: "Gene", ar: "جين" },
+    { en: "Chromosome", ar: "كروموسوم" },
+    { en: "Metabolism", ar: "الأيض" },
+    { en: "Hormone", ar: "هرمون" },
+    { en: "Antibody", ar: "جسم مضاد" },
+    { en: "Bacteria", ar: "بكتيريا" },
+    { en: "Virus", ar: "فيروس" },
+    { en: "Protein synthesis", ar: "تخليق البروتين" },
+    { en: "Amino acid", ar: "حمض أميني" },
+    { en: "Fatty acid", ar: "حمض دهني" },
+    { en: "Glucose", ar: "جلوكوز" },
+    { en: "pH", ar: "درجة الحموضة" },
+    { en: "Buffer", ar: "محلول منظم" },
+    { en: "Acid", ar: "حمض" },
+    { en: "Base", ar: "قاعدة" },
+    { en: "Atom", ar: "ذرة" },
+    { en: "Molecule", ar: "جزيء" },
+    { en: "Ion", ar: "أيون" },
+    { en: "Covalent bond", ar: "رابطة تساهمية" },
+    { en: "Hydrogen bond", ar: "رابطة هيدروجينية" },
+    { en: "Solution", ar: "محلول" },
+    { en: "Osmosis", ar: "التناضح" },
+    { en: "Diffusion", ar: "الانتشار" },
+    { en: "Energy", ar: "طاقة" },
+    { en: "ATP", ar: "أدينوسين ثلاثي الفوسفات" },
+    { en: "Respiration", ar: "التنفس" }
+  ];
 
-    // ============ الحالة ============
-    let state = {
-      students: [],
-      subjects: [],
-      lectures: [],
-      files: [],
-      questions: [],
-      flashcards: [],
-      announcements: [],
-      payment: {},
-      adminPassword: "malek2026"
-    };
+  // ============ الحالة ============
+  let state = {
+    students: [],
+    subjects: [],
+    lectures: [],
+    files: [],
+    questions: [],
+    flashcards: [],
+    announcements: [],
+    payment: {},
+    adminPassword: "malek2026"
+  };
 
-    let currentStudent = null;
-    let currentSubject = null;
-    let currentFileCategory = "الكل";
-    let currentFlashcards = [];
-    let currentFlashcardIndex = 0;
-    let currentFlashcardsKnown = new Set();
-    let currentExam = null;
-    let examTimer = null;
-    let examPaused = false;
-    let secretTaps = 0;
-    let secretTapTimer = null;
+  let currentStudent = null;
+  let currentSubject = null;
+  let currentFileCategory = "الكل";
+  let currentFlashcards = [];
+  let currentFlashcardIndex = 0;
+  let currentFlashcardsKnown = new Set();
+  let currentExam = null;
+  let examTimer = null;
+  let secretTaps = 0;
+  let secretTapTimer = null;
+  let selectedYear = null;
+  let selectedSemester = null;
 
-    // ============ التحميل والحفظ ============
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = { ...state, ...parsed };
-        } else {
-          state.students = [...DEFAULT_STUDENTS];
-          state.subjects = [...DEFAULT_SUBJECTS];
-          state.lectures = [...DEFAULT_LECTURES];
-          state.files = [...DEFAULT_FILES];
-          state.questions = [...DEFAULT_QUESTIONS];
-          state.flashcards = [...DEFAULT_FLASHCARDS];
-          state.announcements = [...DEFAULT_ANNOUNCEMENTS];
-          state.payment = { ...DEFAULT_PAYMENT_CONFIG };
-        }
-      } catch (e) {
-        console.error("Load error:", e);
+  // ============ التحميل والحفظ ============
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state = { ...state, ...parsed };
+      } else {
         state.students = [...DEFAULT_STUDENTS];
         state.subjects = [...DEFAULT_SUBJECTS];
         state.lectures = [...DEFAULT_LECTURES];
@@ -886,45 +870,1305 @@
         state.announcements = [...DEFAULT_ANNOUNCEMENTS];
         state.payment = { ...DEFAULT_PAYMENT_CONFIG };
       }
-      try {
-        const settings = localStorage.getItem(SETTINGS_KEY);
-        if (settings) {
-          const s = JSON.parse(settings);
-          if (s.adminPassword) { ADMIN_PASSWORD = s.adminPassword; state.adminPassword = s.adminPassword; }
-        }
-      } catch (e) {}
+    } catch (e) {
+      console.error("Load error:", e);
+      state.students = [...DEFAULT_STUDENTS];
+      state.subjects = [...DEFAULT_SUBJECTS];
+      state.lectures = [...DEFAULT_LECTURES];
+      state.files = [...DEFAULT_FILES];
+      state.questions = [...DEFAULT_QUESTIONS];
+      state.flashcards = [...DEFAULT_FLASHCARDS];
+      state.announcements = [...DEFAULT_ANNOUNCEMENTS];
+      state.payment = { ...DEFAULT_PAYMENT_CONFIG };
     }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error("Save error:", e);
-        showToast("⚠️ فشل الحفظ المحلي", "amber");
+    try {
+      const settings = localStorage.getItem(SETTINGS_KEY);
+      if (settings) {
+        const s = JSON.parse(settings);
+        if (s.adminPassword) { ADMIN_PASSWORD = s.adminPassword; state.adminPassword = s.adminPassword; }
       }
-    }
+    } catch (e) {}
+  }
 
-    // ============ Toast ============
-    function showToast(message, color = "emerald") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      const colors = {
-        emerald: "bg-emerald-600 text-white",
-        amber: "bg-amber-500 text-slate-950",
-        red: "bg-red-600 text-white",
-        blue: "bg-blue-600 text-white",
-        purple: "bg-purple-600 text-white"
-      };
-      toast.className = "toast " + (colors[color] || colors.emerald);
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.classList.add("toast-out");
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.error("Save error:", e);
+      showToast("⚠️ فشل الحفظ المحلي", "amber");
     }
+  }
 
-    // ============ المترجم ============
+  // ============ Toast ============
+  function showToast(message, color = "emerald") {
+    const container = document.getElementById("toastContainer");
+    const toast = document.createElement("div");
+    const colors = {
+      emerald: "bg-emerald-600 text-white",
+      amber: "bg-amber-500 text-slate-950",
+      red: "bg-red-600 text-white",
+      blue: "bg-blue-600 text-white",
+      purple: "bg-purple-600 text-white"
+    };
+    toast.className = "toast " + (colors[color] || colors.emerald);
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add("toast-out");
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  }
+
+  // ============ Utilities ============
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }// ============ Secret Admin Tap ============
+function handleSecretTap() {
+  secretTaps++;
+  clearTimeout(secretTapTimer);
+  secretTapTimer = setTimeout(() => { secretTaps = 0; }, 2000);
+  if (secretTaps >= 5) {
+    secretTaps = 0;
+    document.getElementById("adminModal").classList.remove("hidden");
+    document.getElementById("adminPassInput").focus();
+  }
+}
+
+function closeAdminModal() {
+  document.getElementById("adminModal").classList.add("hidden");
+  document.getElementById("adminPassInput").value = "";
+}
+
+function checkAdminLogin() {
+  const pass = document.getElementById("adminPassInput").value;
+  if (pass === ADMIN_PASSWORD) {
+    closeAdminModal();
+    showAdminView();
+    showToast("👑 مرحباً أيها المدير");
+  } else {
+    showToast("❌ كلمة مرور خاطئة", "red");
+  }
+}
+
+// ============ View Switching ============
+function showStudentLogin() {
+  document.getElementById("studentLoginScreen").classList.remove("hidden");
+  document.getElementById("studentView").classList.add("hidden");
+  document.getElementById("adminView").classList.add("hidden");
+  document.getElementById("loggedStudentHeaderBadge").classList.add("hidden");
+}
+
+function showStudentView() {
+  document.getElementById("studentLoginScreen").classList.add("hidden");
+  document.getElementById("studentView").classList.remove("hidden");
+  document.getElementById("adminView").classList.add("hidden");
+  if (currentStudent) {
+    const badge = document.getElementById("loggedStudentHeaderBadge");
+    badge.textContent = currentStudent.name;
+    badge.classList.remove("hidden");
+  } else {
+    document.getElementById("loggedStudentHeaderBadge").classList.add("hidden");
+  }
+  document.getElementById("freeTrialBanner").classList.remove("hidden");
+  renderAnnouncements();
+  showYearsStep();
+}
+
+function showAdminView() {
+  document.getElementById("studentLoginScreen").classList.add("hidden");
+  document.getElementById("studentView").classList.add("hidden");
+  document.getElementById("adminView").classList.remove("hidden");
+  document.getElementById("loggedStudentHeaderBadge").classList.add("hidden");
+  refreshAdminAll();
+}
+
+function logoutAdmin() {
+  showStudentLogin();
+  renderPublicPage();
+}
+
+function resetAllToStudentLogin() {
+  currentStudent = null;
+  showStudentLogin();
+  renderPublicPage();
+}
+
+// ============ Login ============
+function loginWithStudentCode(event) {
+  event.preventDefault();
+  const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
+  const student = state.students.find(s => s.code.toUpperCase() === code);
+  if (student) {
+    currentStudent = student;
+    showStudentView();
+    showToast(`مرحباً ${student.name} 🎉`);
+  } else {
+    showToast("❌ كود غير صحيح", "red");
+  }
+}
+
+function enterFreeTrialMode() {
+  currentStudent = null;
+  showStudentView();
+  showToast("🎉 مرحباً! جميع المواد مجانية");
+}
+
+// ============ Public Page ============
+function renderPublicPage() {
+  document.getElementById("statSubjectsCount").textContent = state.subjects.length;
+  document.getElementById("statQuestionsCount").textContent = state.questions.length;
+  document.getElementById("statLecturesCount").textContent = state.lectures.length;
+  document.getElementById("statCardsCount").textContent = state.flashcards.length;
+
+  const box = document.getElementById("publicAnnouncementsBox");
+  if (state.announcements.length === 0) {
+    box.innerHTML = '<p class="text-slate-500 text-center py-2">لا إعلانات حالياً</p>';
+  } else {
+    box.innerHTML = state.announcements.slice(0, 3).map(a =>
+      `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">${escapeHtml(a.text)}</div>`
+    ).join("");
+  }
+}
+
+function renderAnnouncements() {
+  const list = document.getElementById("studentAnnouncementsList");
+  if (state.announcements.length === 0) {
+    list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا إعلانات حالياً</p>';
+  } else {
+    list.innerHTML = state.announcements.map(a =>
+      `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex justify-between items-center gap-2">
+        <span class="text-slate-200 text-sm">${escapeHtml(a.text)}</span>
+        <span class="text-[10px] text-slate-500">${escapeHtml(a.date || "")}</span>
+      </div>`
+    ).join("");
+  }
+  const waBtn = document.getElementById("whatsappChannelBtn");
+  if (state.payment.whatsappChannel) {
+    waBtn.href = state.payment.whatsappChannel;
+    waBtn.classList.remove("hidden");
+  } else {
+    waBtn.classList.add("hidden");
+  }
+}
+
+// ============ Years / Semesters / Subjects ============
+function showYearsStep() {
+  document.getElementById("stepYearsView").classList.remove("hidden");
+  document.getElementById("stepSemestersView").classList.add("hidden");
+  document.getElementById("stepSubjectsView").classList.add("hidden");
+  document.getElementById("stepSubjectContentView").classList.add("hidden");
+  document.getElementById("academicExplorerTitle").textContent = "المكتبة الأكاديمية";
+  document.getElementById("academicExplorerSubtitle").textContent = "اختر السنة الدراسية";
+  document.getElementById("academicBreadcrumb").innerHTML = '<span>الرئيسية</span>';
+  renderYears();
+}
+
+function renderYears() {
+  const years = ["السنة الأولى","السنة الثانية","السنة الثالثة","السنة الرابعة","السنة الخامسة","السنة السادسة"];
+  const icons = ["🩺","💊","🦷","🔬","🧬","🎓"];
+  const colors = ["amber","blue","emerald","purple","pink","cyan"];
+  const grid = document.getElementById("stepYearsView");
+  grid.innerHTML = years.map((y, i) => {
+    const count = state.subjects.filter(s => s.year === y).length;
+    return `<button type="button" onclick="selectYear('${y}')" class="subject-card p-6 rounded-2xl bg-slate-950 border border-slate-800 text-right transition">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-3xl">${icons[i]}</span>
+        <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-${colors[i]}-500/20 text-${colors[i]}-400 border border-${colors[i]}-500/30">${count} مادة</span>
+      </div>
+      <h3 class="text-lg font-extrabold text-white">${y}</h3>
+      <p class="text-xs text-slate-400 mt-1">الفصل الأول والثاني</p>
+    </button>`;
+  }).join("");
+}
+
+function selectYear(year) {
+  selectedYear = year;
+  document.getElementById("stepYearsView").classList.add("hidden");
+  document.getElementById("stepSemestersView").classList.remove("hidden");
+  document.getElementById("academicExplorerTitle").textContent = year;
+  document.getElementById("academicExplorerSubtitle").textContent = "اختر الفصل الدراسي";
+  document.getElementById("academicBreadcrumb").innerHTML = `<span>${year}</span>`;
+}
+
+function showSemestersStep() {
+  document.getElementById("stepSemestersView").classList.remove("hidden");
+  document.getElementById("stepSubjectsView").classList.add("hidden");
+  document.getElementById("stepSubjectContentView").classList.add("hidden");
+}
+
+function selectSemester(semester) {
+  selectedSemester = semester;
+  document.getElementById("stepSemestersView").classList.add("hidden");
+  document.getElementById("stepSubjectsView").classList.remove("hidden");
+  document.getElementById("academicExplorerTitle").textContent = selectedYear + " — " + semester;
+  document.getElementById("academicExplorerSubtitle").textContent = "اختر المادة";
+  document.getElementById("academicBreadcrumb").innerHTML = `<span>${selectedYear}</span><span class="text-slate-600">/</span><span>${semester}</span>`;
+  renderSubjects();
+}
+
+function showSubjectsStep() {
+  document.getElementById("stepSubjectsView").classList.remove("hidden");
+  document.getElementById("stepSubjectContentView").classList.add("hidden");
+  document.getElementById("academicExplorerTitle").textContent = selectedYear + " — " + selectedSemester;
+  document.getElementById("academicExplorerSubtitle").textContent = "اختر المادة";
+  document.getElementById("academicBreadcrumb").innerHTML = `<span>${selectedYear}</span><span class="text-slate-600">/</span><span>${selectedSemester}</span>`;
+}
+
+function renderSubjects() {
+  const subjects = state.subjects.filter(s => s.year === selectedYear && s.semester === selectedSemester);
+  const grid = document.getElementById("subjectsGrid");
+  if (subjects.length === 0) {
+    grid.innerHTML = '<div class="col-span-3 text-center py-12 text-slate-500">لا توجد مواد في هذا الفصل</div>';
+    return;
+  }
+  grid.innerHTML = subjects.map(s => {
+    const lecCount = state.lectures.filter(l => l.subjectId === s.id).length;
+    const fileCount = state.files.filter(f => f.subjectId === s.id).length;
+    const qCount = state.questions.filter(q => q.subjectId === s.id).length;
+    const fcCount = state.flashcards.filter(f => f.subjectId === s.id).length;
+    return `<button type="button" onclick="openSubject('${s.id}')" class="subject-card p-5 rounded-2xl bg-slate-950 border border-slate-800 text-right transition">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-2xl">📚</span>
+        <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">مجاني</span>
+      </div>
+      <h3 class="text-base font-extrabold text-white mb-2">${escapeHtml(s.name)}</h3>
+      <div class="flex flex-wrap gap-1.5 text-[10px]">
+        <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400">🎥 ${lecCount}</span>
+        <span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">📁 ${fileCount}</span>
+        <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">📝 ${qCount}</span>
+        <span class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-400">🃏 ${fcCount}</span>
+      </div>
+    </button>`;
+  }).join("");
+}
+
+function openSubject(id) {
+  currentSubject = state.subjects.find(s => s.id === id);
+  if (!currentSubject) return;
+  document.getElementById("stepSubjectsView").classList.add("hidden");
+  document.getElementById("stepSubjectContentView").classList.remove("hidden");
+  document.getElementById("currentSubjectTitle").textContent = currentSubject.name;
+  document.getElementById("academicBreadcrumb").innerHTML = `<span>${selectedYear}</span><span class="text-slate-600">/</span><span>${selectedSemester}</span><span class="text-slate-600">/</span><span class="text-white">${currentSubject.name}</span>`;
+  switchSubjectTab("lectures");
+}
+
+// ============ Subject Tabs ============
+function switchSubjectTab(tab) {
+  const tabs = ["lectures","files","exams","flashcards"];
+  tabs.forEach(t => {
+    const btn = document.getElementById("subTab" + t.charAt(0).toUpperCase() + t.slice(1));
+    const pane = document.getElementById("subject" + t.charAt(0).toUpperCase() + t.slice(1) + "Pane");
+    if (t === tab) {
+      btn.classList.add("tab-active");
+      pane.classList.remove("hidden");
+    } else {
+      btn.classList.remove("tab-active");
+      btn.classList.add("text-slate-400");
+      pane.classList.add("hidden");
+    }
+  });
+  if (tab === "lectures") renderLectures();
+  if (tab === "files") renderFiles();
+  if (tab === "exams") renderExamsTab();
+  if (tab === "flashcards") renderFlashcards();
+}
+
+function renderLectures() {
+  const list = document.getElementById("subjectLecturesPane");
+  const lecs = state.lectures.filter(l => l.subjectId === currentSubject.id);
+  if (lecs.length === 0) {
+    list.innerHTML = '<div class="text-center py-8 text-slate-500 text-sm">لا توجد محاضرات بعد</div>';
+    return;
+  }
+  list.innerHTML = lecs.map(l =>
+    `<a href="${l.url}" target="_blank" rel="noopener" class="block p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500 transition group">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">🎥</div>
+          <div>
+            <h4 class="font-bold text-white group-hover:text-amber-400">${escapeHtml(l.title)}</h4>
+            <p class="text-xs text-slate-400 ltr-text">${escapeHtml(l.url.substring(0, 50))}...</p>
+          </div>
+        </div>
+        <span class="text-amber-400">↗</span>
+      </div>
+    </a>`
+  ).join("");
+}
+
+function filterFilesCategory(cat) {
+  currentFileCategory = cat;
+  document.querySelectorAll(".file-cat-btn").forEach(b => {
+    if (b.dataset.cat === cat) {
+      b.className = "file-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40";
+    } else {
+      b.className = "file-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700";
+    }
+  });
+  renderFiles();
+}
+
+function renderFiles() {
+  const list = document.getElementById("subjectFilesList");
+  let files = state.files.filter(f => f.subjectId === currentSubject.id);
+  if (currentFileCategory !== "الكل") files = files.filter(f => f.category === currentFileCategory);
+  if (files.length === 0) {
+    list.innerHTML = '<div class="col-span-2 text-center py-8 text-slate-500 text-sm">لا توجد ملفات</div>';
+    return;
+  }
+  list.innerHTML = files.map(f =>
+    `<a href="${f.url}" target="_blank" rel="noopener" class="block p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 transition group">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">📄</div>
+        <div class="flex-1 min-w-0">
+          <h4 class="font-bold text-white group-hover:text-emerald-400 truncate">${escapeHtml(f.title)}</h4>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">${escapeHtml(f.category)}</span>
+        </div>
+        <span class="text-emerald-400">↗</span>
+      </div>
+    </a>`
+  ).join("");
+}
+
+function renderExamsTab() {
+  const sel = document.getElementById("modelSelect");
+  const qs = state.questions.filter(q => q.subjectId === currentSubject.id);
+  const models = [...new Set(qs.map(q => q.model))];
+  if (models.length === 0) {
+    sel.innerHTML = '<option value="">لا توجد اختبارات</option>';
+    return;
+  }
+  sel.innerHTML = models.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)} (${qs.filter(q=>q.model===m).length} سؤال)</option>`).join("");
+  }// ============ Flashcards ============
+function renderFlashcards() {
+  const empty = document.getElementById("flashcardsEmpty");
+  const viewer = document.getElementById("flashcardsViewer");
+  currentFlashcards = state.flashcards.filter(f => f.subjectId === currentSubject.id);
+  if (currentFlashcards.length === 0) {
+    empty.classList.remove("hidden");
+    viewer.classList.add("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  viewer.classList.remove("hidden");
+  currentFlashcardIndex = 0;
+  currentFlashcardsKnown = new Set();
+  showFlashcard();
+}
+
+function showFlashcard() {
+  const card = currentFlashcards[currentFlashcardIndex];
+  if (!card) return;
+  document.getElementById("flashcardCounter").textContent = `${currentFlashcardIndex + 1} / ${currentFlashcards.length}`;
+  document.getElementById("flashcardCategory").textContent = card.category || "";
+  document.getElementById("flashcardTerm").textContent = card.term;
+  document.getElementById("flashcardDefinition").textContent = card.definition;
+  document.getElementById("flashcardArabic").textContent = card.arabic || "";
+  document.getElementById("flashcardEl").classList.remove("flipped");
+  const knownBtn = document.getElementById("flashcardKnownBtn");
+  if (currentFlashcardsKnown.has(currentFlashcardIndex)) {
+    knownBtn.textContent = "✓ معروفة";
+    knownBtn.className = "px-4 py-3 rounded-xl bg-amber-600 text-slate-950 font-bold text-sm";
+  } else {
+    knownBtn.textContent = "✓ أعرفها";
+    knownBtn.className = "px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm";
+  }
+}
+
+function flipFlashcard() {
+  document.getElementById("flashcardEl").classList.toggle("flipped");
+}
+
+function nextFlashcard() {
+  if (currentFlashcardIndex < currentFlashcards.length - 1) {
+    currentFlashcardIndex++;
+    showFlashcard();
+  } else {
+    showToast("🎉 خلصت كل المصطلحات!");
+  }
+}
+
+function prevFlashcard() {
+  if (currentFlashcardIndex > 0) {
+    currentFlashcardIndex--;
+    showFlashcard();
+  }
+}
+
+function markFlashcardKnown() {
+  currentFlashcardsKnown.add(currentFlashcardIndex);
+  showToast("✅ تم تسجيلها");
+  setTimeout(nextFlashcard, 300);
+}
+
+// ============ Global Search ============
+function globalSearch(query) {
+  const results = document.getElementById("globalSearchResults");
+  if (!query.trim()) { results.classList.add("hidden"); results.innerHTML = ""; return; }
+  const q = query.toLowerCase();
+  const found = [];
+  state.subjects.forEach(s => {
+    if (s.name.toLowerCase().includes(q)) found.push({ type: "مادة", label: s.name, action: () => { selectedYear = s.year; selectedSemester = s.semester; showStudentView(); openSubject(s.id); } });
+  });
+  state.lectures.forEach(l => {
+    if (l.title.toLowerCase().includes(q)) {
+      const sub = state.subjects.find(s => s.id === l.subjectId);
+      found.push({ type: "محاضرة", label: l.title + (sub ? " — " + sub.name : ""), action: () => window.open(l.url, "_blank") });
+    }
+  });
+  state.flashcards.forEach(f => {
+    if (f.term.toLowerCase().includes(q) || (f.arabic && f.arabic.includes(query)) || f.definition.toLowerCase().includes(q)) {
+      const sub = state.subjects.find(s => s.id === f.subjectId);
+      found.push({ type: "مصطلح", label: f.term + " — " + (f.arabic || f.definition.substring(0, 40)), action: () => { if (sub) { selectedYear = sub.year; selectedSemester = sub.semester; openSubject(sub.id); switchSubjectTab("flashcards"); } } });
+    }
+  });
+  if (found.length === 0) {
+    results.innerHTML = '<p class="text-slate-500 text-center py-3 text-xs">لا نتائج</p>';
+  } else {
+    results.innerHTML = found.slice(0, 10).map((r, i) =>
+      `<button type="button" onclick="(function(){ const f = window._searchActions[${i}]; if (f) f(); })()" class="w-full text-right p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500 transition">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-300">${escapeHtml(r.label)}</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">${r.type}</span>
+        </div>
+      </button>`
+    ).join("");
+  }
+  results.classList.remove("hidden");
+  window._searchActions = found.map(f => f.action);
+}
+
+// ============ Exam Logic ============
+function startExam() {
+  const model = document.getElementById("modelSelect").value;
+  const mode = document.getElementById("modeSelect").value;
+  const duration = parseInt(document.getElementById("durationInput").value) || 45;
+  if (!model) { showToast("لا يوجد اختبار", "red"); return; }
+  const qs = state.questions.filter(q => q.subjectId === currentSubject.id && q.model === model);
+  if (qs.length === 0) { showToast("لا توجد أسئلة", "red"); return; }
+  currentExam = {
+    questions: qs,
+    answers: new Array(qs.length).fill(null),
+    flags: new Array(qs.length).fill(false),
+    currentIndex: 0,
+    mode,
+    duration,
+    startTime: Date.now(),
+    endTime: Date.now() + duration * 60000,
+    paused: false,
+    pausedAt: 0
+  };
+  document.getElementById("academicExplorerCard").classList.add("hidden");
+  document.getElementById("examRunner").classList.remove("hidden");
+  document.getElementById("resultScreen").classList.add("hidden");
+  renderExamQuestion();
+  startExamTimer();
+}
+
+function startExamTimer() {
+  if (examTimer) clearInterval(examTimer);
+  examTimer = setInterval(() => {
+    if (!currentExam || currentExam.paused) return;
+    const remaining = Math.max(0, Math.floor((currentExam.endTime - Date.now()) / 1000));
+    const min = Math.floor(remaining / 60);
+    const sec = remaining % 60;
+    document.getElementById("timerDisplay").textContent = `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+    if (remaining <= 0) {
+      clearInterval(examTimer);
+      finishExam();
+    }
+  }, 1000);
+}
+
+function renderExamQuestion() {
+  const q = currentExam.questions[currentExam.currentIndex];
+  const idx = currentExam.currentIndex;
+  document.getElementById("questionProgressText").textContent = `سؤال ${idx + 1} من ${currentExam.questions.length}`;
+  document.getElementById("questionCategoryBadge").textContent = q.model;
+  document.getElementById("questionText").textContent = q.text;
+  document.getElementById("prevBtn").disabled = idx === 0;
+  document.getElementById("nextBtn").textContent = idx === currentExam.questions.length - 1 ? "إنهاء" : "التالي";
+  const flagBtn = document.getElementById("flagBtn");
+  if (currentExam.flags[idx]) {
+    flagBtn.classList.add("bg-amber-500/20","text-amber-400","border-amber-500");
+  } else {
+    flagBtn.classList.remove("bg-amber-500/20","text-amber-400","border-amber-500");
+  }
+  const imgBox = document.getElementById("questionImageBox");
+  if (q.image) {
+    imgBox.classList.remove("hidden");
+    document.getElementById("questionImageDisplay").src = q.image;
+  } else {
+    imgBox.classList.add("hidden");
+  }
+  const optsContainer = document.getElementById("optionsContainer");
+  const labels = ["A","B","C","D"];
+  optsContainer.innerHTML = q.options.map((opt, i) => {
+    const selected = currentExam.answers[idx] === i;
+    let cls = "option-btn w-full text-right p-4 rounded-xl text-white text-sm ltr-text";
+    if (selected) cls += " option-selected";
+    if (currentExam.mode === "practice" && currentExam.answers[idx] !== null) {
+      if (i === q.correct) cls += " option-correct";
+      else if (i === currentExam.answers[idx]) cls += " option-wrong";
+    }
+    return `<button type="button" class="${cls}" onclick="selectOption(${i})" ${currentExam.mode === "practice" && currentExam.answers[idx] !== null ? "disabled" : ""}>
+      <span class="font-bold mr-2 text-amber-400">${labels[i]}.</span> ${escapeHtml(opt)}
+    </button>`;
+  }).join("");
+  const expBox = document.getElementById("instantExplanationBox");
+  if (currentExam.mode === "practice" && currentExam.answers[idx] !== null) {
+    expBox.classList.remove("hidden");
+    document.getElementById("instantExplanationText").textContent = q.explanation;
+  } else {
+    expBox.classList.add("hidden");
+  }
+  renderNavGrid();
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById("navGrid");
+  grid.innerHTML = currentExam.questions.map((_, i) => {
+    let cls = "w-9 h-9 rounded-lg text-xs font-bold transition";
+    if (i === currentExam.currentIndex) cls += " bg-amber-500 text-slate-950 ring-2 ring-amber-300";
+    else if (currentExam.answers[i] !== null) cls += " bg-blue-600 text-white";
+    else cls += " bg-slate-800 text-slate-300";
+    if (currentExam.flags[i]) cls += " ring-1 ring-amber-400";
+    return `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function selectOption(i) {
+  const idx = currentExam.currentIndex;
+  currentExam.answers[idx] = i;
+  if (currentExam.mode === "practice") {
+    renderExamQuestion();
+  } else {
+    renderExamQuestion();
+    setTimeout(() => { if (currentExam && idx < currentExam.questions.length - 1) nextQuestion(); }, 200);
+  }
+}
+
+function nextQuestion() {
+  if (currentExam.currentIndex < currentExam.questions.length - 1) {
+    currentExam.currentIndex++;
+    renderExamQuestion();
+  } else {
+    finishExam();
+  }
+}
+
+function prevQuestion() {
+  if (currentExam.currentIndex > 0) {
+    currentExam.currentIndex--;
+    renderExamQuestion();
+  }
+}
+
+function jumpToQuestion(i) {
+  currentExam.currentIndex = i;
+  renderExamQuestion();
+}
+
+function toggleFlag() {
+  const idx = currentExam.currentIndex;
+  currentExam.flags[idx] = !currentExam.flags[idx];
+  renderExamQuestion();
+}
+
+function togglePause() {
+  if (!currentExam) return;
+  currentExam.paused = !currentExam.paused;
+  document.getElementById("pauseBtn").textContent = currentExam.paused ? "استئناف" : "إيقاف مؤقت";
+  if (currentExam.paused) {
+    currentExam.pausedAt = Date.now();
+  } else {
+    const pausedDuration = Date.now() - currentExam.pausedAt;
+    currentExam.endTime += pausedDuration;
+  }
+}
+
+function finishExam() {
+  if (examTimer) clearInterval(examTimer);
+  const qs = currentExam.questions;
+  const answers = currentExam.answers;
+  let correct = 0;
+  qs.forEach((q, i) => { if (answers[i] === q.correct) correct++; });
+  const pct = Math.round((correct / qs.length) * 100);
+  document.getElementById("examRunner").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  document.getElementById("resultStudentName").textContent = currentStudent ? currentStudent.name : "طالب";
+  document.getElementById("scorePercentage").textContent = pct + "%";
+  const grade = pct >= 90 ? "امتياز 🌟" : pct >= 80 ? "جيد جداً ⭐" : pct >= 70 ? "جيد ✅" : pct >= 60 ? "مقبول" : "بحاجة لمراجعة 📚";
+  document.getElementById("studentGradeLabel").textContent = grade;
+  document.getElementById("scoreSummaryText").textContent = `${correct} من ${qs.length} إجابة صحيحة`;
+  const review = document.getElementById("reviewContainer");
+  review.innerHTML = qs.map((q, i) => {
+    const user = answers[i];
+    const isCorrect = user === q.correct;
+    const labels = ["A","B","C","D"];
+    return `<div class="p-4 rounded-xl bg-slate-950 border ${isCorrect ? 'border-emerald-700' : 'border-red-700'}">
+      <p class="text-sm font-bold text-white mb-2 ltr-text">${i + 1}. ${escapeHtml(q.text)}</p>
+      <div class="space-y-1 text-xs">
+        ${q.options.map((opt, j) => {
+          let cls = "p-2 rounded-lg ";
+          if (j === q.correct) cls += "bg-emerald-950 text-emerald-300 border border-emerald-700";
+          else if (j === user) cls += "bg-red-950 text-red-300 border border-red-700";
+          else cls += "bg-slate-900 text-slate-400";
+          return `<div class="${cls} ltr-text">${labels[j]}. ${escapeHtml(opt)}</div>`;
+        }).join("")}
+      </div>
+      ${q.explanation ? `<p class="text-xs text-blue-300 mt-2 ltr-text">💡 ${escapeHtml(q.explanation)}</p>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function resetToHome() {
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("academicExplorerCard").classList.remove("hidden");
+  currentExam = null;
+  if (currentSubject) openSubject(currentSubject.id);
+    }// ============ Admin ============
+function switchAdminTab(tab) {
+  const tabs = ["subjects","students","smartfeed","content","questions","flashcards","announcements"];
+  tabs.forEach(t => {
+    const btn = document.getElementById("admTab" + t.charAt(0).toUpperCase() + t.slice(1));
+    const pane = document.getElementById("adminPane" + t.charAt(0).toUpperCase() + t.slice(1));
+    if (t === tab) {
+      btn.classList.add("tab-active");
+      pane.classList.remove("hidden");
+    } else {
+      btn.classList.remove("tab-active");
+      pane.classList.add("hidden");
+    }
+  });
+}
+
+function refreshAdminAll() {
+  document.getElementById("admBadgeSubjects").textContent = state.subjects.length;
+  document.getElementById("admBadgeStudents").textContent = state.students.length;
+  document.getElementById("admBadgeQuestions").textContent = state.questions.length;
+  document.getElementById("admBadgeFlashcards").textContent = state.flashcards.length;
+  renderAdminSubjects();
+  renderAdminStudents();
+  renderAdminLectures();
+  renderAdminFiles();
+  renderAdminQuestions();
+  renderAdminFlashcards();
+  renderAdminAnnouncements();
+  populateAdminSelects();
+  document.getElementById("adminPasswordEditInput").value = ADMIN_PASSWORD;
+  document.getElementById("ghTokenInput").value = localStorage.getItem("gh_token") || "";
+  document.getElementById("whatsappChannelUrlInput").value = state.payment.whatsappChannel || "";
+}
+
+function populateAdminSelects() {
+  const opts = state.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+  ["lecSubjectSelect","fileSubjectSelect","qSubjectSelect","fcSubjectSelect","bulkQSubjectSelect","bulkFlashSubjectSelect"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = opts;
+  });
+}
+
+function renderAdminSubjects() {
+  const list = document.getElementById("adminSubjectsList");
+  if (state.subjects.length === 0) {
+    list.innerHTML = '<p class="text-slate-500 text-center py-4 text-sm">لا مواد</p>';
+    return;
+  }
+  list.innerHTML = state.subjects.map(s =>
+    `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+      <div class="flex items-center justify-between mb-2">
+        <div>
+          <h4 class="font-bold text-white text-sm">${escapeHtml(s.name)}</h4>
+          <p class="text-xs text-slate-400">${escapeHtml(s.year)} — ${escapeHtml(s.semester)}</p>
+        </div>
+        <button type="button" onclick="deleteSubject('${s.id}')" class="px-2 py-1 rounded bg-red-950 text-red-300 text-xs">حذف</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-[10px] text-slate-400">
+        <span>🎥 ${state.lectures.filter(l=>l.subjectId===s.id).length}</span>
+        <span>📁 ${state.files.filter(f=>f.subjectId===s.id).length}</span>
+        <span>📝 ${state.questions.filter(q=>q.subjectId===s.id).length}</span>
+        <span>🃏 ${state.flashcards.filter(f=>f.subjectId===s.id).length}</span>
+      </div>
+    </div>`
+  ).join("");
+}
+
+function addSubject(event) {
+  event.preventDefault();
+  const year = document.getElementById("subYearInput").value;
+  const semester = document.getElementById("subSemesterInput").value;
+  const name = document.getElementById("subNameInput").value.trim();
+  if (!name) return;
+  const id = "sub_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+  state.subjects.push({ id, year, semester, name });
+  saveState();
+  document.getElementById("subNameInput").value = "";
+  showToast("✅ تم إضافة المادة");
+  refreshAdminAll();
+  renderPublicPage();
+}
+
+function deleteSubject(id) {
+  if (!confirm("حذف المادة وكل محتواها؟")) return;
+  state.subjects = state.subjects.filter(s => s.id !== id);
+  state.lectures = state.lectures.filter(l => l.subjectId !== id);
+  state.files = state.files.filter(f => f.subjectId !== id);
+  state.questions = state.questions.filter(q => q.subjectId !== id);
+  state.flashcards = state.flashcards.filter(f => f.subjectId !== id);
+  saveState();
+  showToast("🗑️ تم الحذف");
+  refreshAdminAll();
+}
+
+function renderAdminStudents() {
+  const body = document.getElementById("adminStudentsTableBody");
+  if (state.students.length === 0) {
+    body.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-slate-500 text-xs">لا طلاب</td></tr>';
+    return;
+  }
+  body.innerHTML = state.students.map((s, i) =>
+    `<tr>
+      <td class="py-2 px-3 text-white text-xs">${escapeHtml(s.name)}</td>
+      <td class="py-2 px-3 text-slate-400 font-mono text-xs">${escapeHtml(s.studentId)}</td>
+      <td class="py-2 px-3 text-slate-400 text-xs">${escapeHtml(s.year)}</td>
+      <td class="py-2 px-3 text-amber-400 font-mono text-xs">${escapeHtml(s.code)}</td>
+      <td class="py-2 px-3">
+        <button type="button" onclick="deleteStudent(${i})" class="px-2 py-1 rounded bg-red-950 text-red-300 text-xs">حذف</button>
+      </td>
+    </tr>`
+  ).join("");
+}
+
+function adminCreateStudentDirect(event) {
+  event.preventDefault();
+  const name = document.getElementById("admNewStuName").value.trim();
+  const sid = document.getElementById("admNewStuId").value.trim();
+  const year = document.getElementById("admNewStuYear").value;
+  if (!name || !sid) return;
+  const code = "MED-" + Math.floor(1000 + Math.random() * 9000);
+  state.students.push({ name, studentId: sid, year, code, approved: true, results: [] });
+  saveState();
+  document.getElementById("admNewStuName").value = "";
+  document.getElementById("admNewStuId").value = "";
+  showToast(`✅ الطالب أضيف — الكود: ${code}`);
+  refreshAdminAll();
+}
+
+function deleteStudent(i) {
+  if (!confirm("حذف الطالب؟")) return;
+  state.students.splice(i, 1);
+  saveState();
+  refreshAdminAll();
+}
+
+function renderAdminLectures() {
+  const list = document.getElementById("adminLecturesList");
+  if (state.lectures.length === 0) {
+    list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا محاضرات</p>';
+    return;
+  }
+  list.innerHTML = state.lectures.map((l, i) => {
+    const sub = state.subjects.find(s => s.id === l.subjectId);
+    return `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs">
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-white truncate">${escapeHtml(l.title)}</p>
+        <p class="text-[10px] text-slate-400">${sub ? escapeHtml(sub.name) : "؟"}</p>
+      </div>
+      <button type="button" onclick="deleteLecture(${i})" class="text-red-400">✕</button>
+    </div>`;
+  }).join("");
+}
+
+function addLecture(event) {
+  event.preventDefault();
+  const subjectId = document.getElementById("lecSubjectSelect").value;
+  const title = document.getElementById("lecTitleInput").value.trim();
+  const url = document.getElementById("lecUrlInput").value.trim();
+  if (!subjectId || !title || !url) return;
+  state.lectures.push({ id: "lec_" + Date.now(), subjectId, title, url });
+  saveState();
+  document.getElementById("lecTitleInput").value = "";
+  document.getElementById("lecUrlInput").value = "";
+  showToast("✅ تم إضافة المحاضرة");
+  refreshAdminAll();
+}
+
+function deleteLecture(i) {
+  state.lectures.splice(i, 1);
+  saveState();
+  refreshAdminAll();
+}
+
+function renderAdminFiles() {
+  const list = document.getElementById("adminFilesList");
+  if (state.files.length === 0) {
+    list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا ملفات</p>';
+    return;
+  }
+  list.innerHTML = state.files.map((f, i) => {
+    const sub = state.subjects.find(s => s.id === f.subjectId);
+    return `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs">
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-white truncate">${escapeHtml(f.title)}</p>
+        <p class="text-[10px] text-slate-400">${sub ? escapeHtml(sub.name) : "؟"} — ${escapeHtml(f.category)}</p>
+      </div>
+      <button type="button" onclick="deleteFile(${i})" class="text-red-400">✕</button>
+    </div>`;
+  }).join("");
+}
+
+function addStudyFile(event) {
+  event.preventDefault();
+  const subjectId = document.getElementById("fileSubjectSelect").value;
+  const category = document.getElementById("fileCategorySelect").value;
+  const title = document.getElementById("fileTitleInput").value.trim();
+  const url = document.getElementById("fileUrlInput").value.trim();
+  if (!subjectId || !title || !url) return;
+  state.files.push({ id: "file_" + Date.now(), subjectId, category, title, url });
+  saveState();
+  document.getElementById("fileTitleInput").value = "";
+  document.getElementById("fileUrlInput").value = "";
+  showToast("✅ تم إضافة الملف");
+  refreshAdminAll();
+}
+
+function deleteFile(i) {
+  state.files.splice(i, 1);
+  saveState();
+  refreshAdminAll();
+}
+
+function renderAdminQuestions() {
+  document.getElementById("adminQCount").textContent = state.questions.length;
+  const list = document.getElementById("adminQuestionsList");
+  if (state.questions.length === 0) {
+    list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا أسئلة</p>';
+    return;
+  }
+  list.innerHTML = state.questions.slice().reverse().map((q, i) => {
+    const realIdx = state.questions.length - 1 - i;
+    const sub = state.subjects.find(s => s.id === q.subjectId);
+    return `<div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[10px] text-amber-400">${sub ? escapeHtml(sub.name) : "؟"} — ${escapeHtml(q.model)}</span>
+        <button type="button" onclick="deleteQuestion(${realIdx})" class="text-red-400">✕</button>
+      </div>
+      <p class="text-white ltr-text">${escapeHtml(q.text.substring(0, 120))}${q.text.length > 120 ? "..." : ""}</p>
+    </div>`;
+  }).join("");
+}
+
+let adminQuestionImageData = "";
+function handleQuestionImageUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    adminQuestionImageData = e.target.result;
+    document.getElementById("adminImagePreviewBox").classList.remove("hidden");
+    document.getElementById("adminImagePreview").src = adminQuestionImageData;
+    document.getElementById("qImageUrl").value = "";
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewImageUrlInput() {
+  const url = document.getElementById("qImageUrl").value.trim();
+  if (url) {
+    adminQuestionImageData = url;
+    document.getElementById("adminImagePreviewBox").classList.remove("hidden");
+    document.getElementById("adminImagePreview").src = url;
+  }
+}
+
+function clearAdminQuestionImage() {
+  adminQuestionImageData = "";
+  document.getElementById("adminImagePreviewBox").classList.add("hidden");
+  document.getElementById("qImageFile").value = "";
+  document.getElementById("qImageUrl").value = "";
+}
+
+function addQuestion(event) {
+  event.preventDefault();
+  const subjectId = document.getElementById("qSubjectSelect").value;
+  const model = document.getElementById("qModel").value.trim();
+  const text = document.getElementById("qText").value.trim();
+  const correct = parseInt(document.getElementById("qCorrect").value);
+  const options = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim());
+  const explanation = document.getElementById("qExp").value.trim();
+  if (!subjectId || !model || !text || options.some(o => !o)) { showToast("أكمل كل الحقول", "amber"); return; }
+  state.questions.push({ subjectId, model, text, options, correct, explanation, image: adminQuestionImageData || "" });
+  saveState();
+  document.getElementById("qText").value = "";
+  document.getElementById("qExp").value = "";
+  [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = "");
+  clearAdminQuestionImage();
+  showToast("✅ تم إضافة السؤال");
+  refreshAdminAll();
+  renderPublicPage();
+}
+
+function deleteQuestion(i) {
+  state.questions.splice(i, 1);
+  saveState();
+  refreshAdminAll();
+}
+
+function clearAllQuestionsConfirm() {
+  if (!confirm("حذف جميع الأسئلة؟")) return;
+  state.questions = [];
+  saveState();
+  refreshAdminAll();
+}
+
+// ============ Admin Flashcards ============
+function renderAdminFlashcards() {
+  document.getElementById("adminFCCount").textContent = state.flashcards.length;
+  const list = document.getElementById("adminFlashcardsList");
+  if (state.flashcards.length === 0) {
+    list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا مصطلحات بعد — استخدم التغذية السريعة أو النموذج أعلاه</p>';
+    return;
+  }
+  list.innerHTML = state.flashcards.map((f, i) => {
+    const sub = state.subjects.find(s => s.id === f.subjectId);
+    return `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-[10px] text-purple-400">${sub ? escapeHtml(sub.name) : "؟"} ${f.category ? "— " + escapeHtml(f.category) : ""}</span>
+        <button type="button" onclick="deleteFlashcard(${i})" class="text-red-400">✕</button>
+      </div>
+      <p class="font-bold text-white ltr-text">${escapeHtml(f.term)}</p>
+      <p class="text-slate-400 text-[11px] ltr-text">${escapeHtml(f.definition.substring(0, 100))}${f.definition.length > 100 ? "..." : ""}</p>
+      ${f.arabic ? `<p class="text-amber-400 text-[11px]">${escapeHtml(f.arabic)}</p>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function addFlashcardManual(event) {
+  event.preventDefault();
+  const subjectId = document.getElementById("fcSubjectSelect").value;
+  const term = document.getElementById("fcTermInput").value.trim();
+  const definition = document.getElementById("fcDefinitionInput").value.trim();
+  const arabic = document.getElementById("fcArabicInput").value.trim();
+  const category = document.getElementById("fcCategoryInput").value.trim();
+  if (!subjectId || !term || !definition) { showToast("أكمل الحقول المطلوبة", "amber"); return; }
+  state.flashcards.push({ subjectId, term, definition, arabic, category });
+  saveState();
+  document.getElementById("fcTermInput").value = "";
+  document.getElementById("fcDefinitionInput").value = "";
+  document.getElementById("fcArabicInput").value = "";
+  document.getElementById("fcCategoryInput").value = "";
+  showToast("✅ تم إضافة المصطلح");
+  refreshAdminAll();
+  renderPublicPage();
+}
+
+function deleteFlashcard(i) {
+  state.flashcards.splice(i, 1);
+  saveState();
+  refreshAdminAll();
+}
+
+function clearAllFlashcardsConfirm() {
+  if (!confirm("حذف جميع المصطلحات؟")) return;
+  state.flashcards = [];
+  saveState();
+  refreshAdminAll();
+  renderPublicPage();
+}
+
+function processBulkFlashcardsJSON() {
+  const input = document.getElementById("bulkFlashcardsJsonInput").value.trim();
+  const subjectId = document.getElementById("bulkFlashSubjectSelect").value;
+  const defaultCat = document.getElementById("bulkFlashDefaultCategory").value.trim();
+  if (!input) { showToast("الصق JSON أولاً", "amber"); return; }
+  if (!subjectId) { showToast("اختر مادة", "amber"); return; }
+  try {
+    const arr = JSON.parse(input);
+    if (!Array.isArray(arr)) throw new Error("Not array");
+    let added = 0;
+    arr.forEach(item => {
+      if (item.term && item.definition) {
+        state.flashcards.push({
+          subjectId,
+          term: String(item.term).trim(),
+          definition: String(item.definition).trim(),
+          arabic: item.arabic ? String(item.arabic).trim() : "",
+          category: item.category ? String(item.category).trim() : defaultCat
+        });
+        added++;
+      }
+    });
+    saveState();
+    document.getElementById("bulkFlashcardsJsonInput").value = "";
+    showToast(`✅ تم إضافة ${added} مصطلح`);
+    refreshAdminAll();
+    renderPublicPage();
+  } catch (e) {
+    showToast("❌ خطأ في JSON: " + e.message, "red");
+  }
+}
+
+function processBulkFlashcardsHTML(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const subjectId = document.getElementById("bulkFlashSubjectSelect").value;
+  const defaultCat = document.getElementById("bulkFlashDefaultCategory").value.trim();
+  if (!subjectId) { showToast("اختر مادة أولاً", "amber"); event.target.value = ""; return; }
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const html = e.target.result;
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      let added = 0;
+      doc.querySelectorAll("[data-term]").forEach(el => {
+        const term = el.getAttribute("data-term");
+        const def = el.getAttribute("data-definition") || el.getAttribute("data-def") || el.textContent;
+        const arabic = el.getAttribute("data-arabic") || "";
+        const category = el.getAttribute("data-category") || defaultCat;
+        if (term && def) {
+          state.flashcards.push({ subjectId, term: term.trim(), definition: def.trim(), arabic: arabic.trim(), category });
+          added++;
+        }
+      });
+      if (added === 0) {
+        doc.querySelectorAll(".flashcard, .term-card, .card").forEach(el => {
+          const termEl = el.querySelector(".term, .front, h3, h2");
+          const defEl = el.querySelector(".definition, .back, p");
+          if (termEl && defEl) {
+            const term = termEl.textContent.trim();
+            const def = defEl.textContent.trim();
+            if (term && def && term !== def) {
+              state.flashcards.push({ subjectId, term, definition: def, arabic: "", category: defaultCat });
+              added++;
+            }
+          }
+        });
+      }
+      if (added === 0) {
+        doc.querySelectorAll("tr").forEach(tr => {
+          const tds = tr.querySelectorAll("td");
+          if (tds.length >= 2) {
+            const term = tds[0].textContent.trim();
+            const def = tds[1].textContent.trim();
+            const arabic = tds[2] ? tds[2].textContent.trim() : "";
+            if (term && def) {
+              state.flashcards.push({ subjectId, term, definition: def, arabic, category: defaultCat });
+              added++;
+            }
+          }
+        });
+      }
+      if (added === 0) {
+        showToast("⚠️ لم يتم العثور على بطاقات — استخدم HTML فيه [data-term] أو .flashcard", "amber");
+      } else {
+        saveState();
+        showToast(`✅ تم استخراج ${added} مصطلح من HTML`);
+        refreshAdminAll();
+        renderPublicPage();
+      }
+    } catch (err) {
+      showToast("❌ فشل تحليل الملف", "red");
+    }
+    event.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+// ============ Smart Feed ============
+function importFromRemoteFeedUrl() {
+  const url = document.getElementById("smartFeedUrlInput").value.trim();
+  if (!url) { showToast("أدخل رابط", "amber"); return; }
+  showToast("📥 جاري السحب...", "blue");
+  fetch(url)
+    .then(r => r.text())
+    .then(text => {
+      try {
+        const data = JSON.parse(text);
+        processFeedObject(data);
+      } catch {
+        showToast("❌ الملف ليس JSON صالح", "red");
+      }
+    })
+    .catch(() => showToast("❌ فشل الاتصال", "red"));
+}
+
+function processFeedObject(data) {
+  let subjectsAdded = 0, lecturesAdded = 0, filesAdded = 0, questionsAdded = 0, flashcardsAdded = 0;
+  if (data.subjects && Array.isArray(data.subjects)) {
+    data.subjects.forEach(s => {
+      if (!s.id) s.id = "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      if (!state.subjects.find(x => x.id === s.id)) {
+        state.subjects.push(s);
+        subjectsAdded++;
+      }
+    });
+  }
+  if (data.lectures && Array.isArray(data.lectures)) {
+    data.lectures.forEach(l => { state.lectures.push(l); lecturesAdded++; });
+  }
+  if (data.files && Array.isArray(data.files)) {
+    data.files.forEach(f => { state.files.push(f); filesAdded++; });
+  }
+  if (data.questions && Array.isArray(data.questions)) {
+    data.questions.forEach(q => { state.questions.push(q); questionsAdded++; });
+  }
+  if (data.flashcards && Array.isArray(data.flashcards)) {
+    data.flashcards.forEach(f => { state.flashcards.push(f); flashcardsAdded++; });
+  }
+  saveState();
+  showToast(`✅ ${subjectsAdded} مادة، ${lecturesAdded} محاضرة، ${filesAdded} ملف، ${questionsAdded} سؤال، ${flashcardsAdded} بطاقة`);
+  refreshAdminAll();
+  renderPublicPage();
+}
+
+function processBulkContentFeed() {
+  const input = document.getElementById("bulkContentJsonInput").value.trim();
+  if (!input) { showToast("الصق JSON أولاً", "amber"); return; }
+  try {
+    const data = JSON.parse(input);
+    processFeedObject(data);
+    document.getElementById("bulkContentJsonInput").value = "";
+  } catch (e) {
+    showToast("❌ خطأ في JSON: " + e.message, "red");
+  }
+}
+
+function processBulkQuestionsFeed() {
+  const input = document.getElementById("bulkQuestionsJsonInput").value.trim();
+  const subjectId = document.getElementById("bulkQSubjectSelect").value;
+  const defaultModel = document.getElementById("bulkQDefaultModel").value.trim() || "Model 1";
+  if (!input) { showToast("الصق JSON أولاً", "amber"); return; }
+  try {
+    const arr = JSON.parse(input);
+    if (!Array.isArray(arr)) throw new Error("Not array");
+    let added = 0;
+    arr.forEach(q => {
+      if (q.text && q.options && Array.isArray(q.options)) {
+        state.questions.push({
+          subjectId: q.subjectId || subjectId,
+          model: q.model || defaultModel,
+          text: String(q.text),
+          options: q.options.map(String),
+          correct: parseInt(q.correct) || 0,
+          explanation: q.explanation || "",
+          image: q.image || ""
+        });
+        added++;
+      }
+    });
+    saveState();
+    document.getElementById("bulkQuestionsJsonInput").value = "";
+    showToast(`✅ تم إضافة ${added} سؤال`);
+    refreshAdminAll();
+    renderPublicPage();
+  } catch (e) {
+    showToast("❌ خطأ في JSON: " + e.message, "red");
+  }
+}
+
+// ============ Announcements ============
+function renderAdminAnnouncements() {
+  const list = document.getElementById("adminAnnouncementsList");
+  if (state.announcements.length === 0) {
+    list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا إعلانات</p>';
+    return;
+  }
+  list.innerHTML = state.announcements.map((a, i) =>
+    `<div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs">
+      <span class="text-white">${escapeHtml(a.text)}</span>
+      <button type="button" onclick="deleteAnnouncement(${i})" class="text-red-400">✕</button>
+    </div>`
+  ).join("");
+}
+
+function addAnnouncement(event) {
+  event.preventDefault();
+  const text = document.getElementById("annTextInput").value.trim();
+  if (!text) return;
+  state.announcements.unshift({ id: "ann_" + Date.now(), text, date: new Date().toLocaleDateString("ar-EG") });
+  saveState();
+  document.getElementById("annTextInput").value = "";
+  showToast("✅ تم النشر");
+  refreshAdminAll();
+  renderPublicPage();
+}
+
+function deleteAnnouncement(i) {
+  state.announcements.splice(i, 1);
+  saveState();
+  refreshAdminAll();
+}
+
+function saveWhatsappChannel() {
+  const url = document.getElementById("whatsappChannelUrlInput").value.trim();
+  state.payment.whatsappChannel = url;
+  saveState();
+  showToast("✅ تم حفظ الرابط");
+}
+
+// ============ GitHub Publish ============
+function saveGithubToken() {
+  const token = document.getElementById("ghTokenInput").value.trim();
+  if (!token) { showToast("أدخل التوكن", "amber"); return; }
+  localStorage.setItem("gh_token", token);
+  showToast("✅ تم حفظ التوكن");
+}
+
+function updateAdminPasswordLocally() {
+  const newPass = document.getElementById("adminPasswordEditInput").value.trim();
+  if (newPass.length < 4) { showToast("كلمة قصيرة جداً", "amber"); return; }
+  ADMIN_PASSWORD = newPass;
+  state.adminPassword = newPass;
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ adminPassword: newPass })); } catch {}
+  saveState();
+  showToast("✅ تم تحديث كلمة المرور");
+}
+
+function copyPlatformLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => showToast("✅ تم نسخ الرابط")).catch(() => showToast("❌ فشل النسخ", "red"));
+}
+
+function publishDirectlyToGitHub() {
+  const token = localStorage.getItem("gh_token");
+  if (!token) { showToast("أدخل GitHub Token أولاً", "amber"); return; }
+  const status = document.getElementById("publishStatus");
+  status.textContent = "🚀 جاري النشر...";
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
+  fetch(apiUrl, {
+    headers: { "Authorization": `token ${token}`, "Accept": "application/vnd.github.v3+json" }
+  })
+    .then(r => r.json())
+    .then(data => {
+      const sha = data.sha;
+      return fetch(apiUrl, {
+        method: "PUT",
+        headers: { "Authorization": `token ${token}`, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "تحديث المنصة من لوحة التحكم",
+          content: btoa(unescape(encodeURIComponent(html))),
+          sha: sha
+        })
+      });
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.commit) {
+        status.textContent = "✅ تم النشر بنجاح!";
+        status.className = "text-xs font-bold text-emerald-400";
+        showToast("✅ تم النشر للطلاب");
+      } else {
+        status.textContent = "❌ فشل النشر";
+        status.className = "text-xs font-bold text-red-400";
+      }
+    })
+    .catch(err => {
+      status.textContent = "❌ فشل الاتصال بـ GitHub";
+      status.className = "text-xs font-bold text-red-400";
+    });
+}    // ============ المترجم ============
     function toggleTranslator() {
       document.getElementById("translatorPanel").classList.toggle("open");
     }
@@ -953,7 +2197,6 @@
       const resultBox = document.getElementById("trResultBox");
       resultBox.classList.remove("hidden");
       resultBox.textContent = "جاري الترجمة...";
-      // نستخدم MyMemory API (مجاني بدون مفتاح)
       const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
       fetch(url)
         .then(r => r.json())
@@ -988,1280 +2231,8 @@
       ).join("");
     }
 
-    // ============ Splash Screen ============
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        document.getElementById("splashScreen").classList.add("hidden-splash");
-      }, 1200);
-    });
-
-    // ============ Secret Admin Tap ============
-    function handleSecretTap() {
-      secretTaps++;
-      clearTimeout(secretTapTimer);
-      secretTapTimer = setTimeout(() => { secretTaps = 0; }, 2000);
-      if (secretTaps >= 5) {
-        secretTaps = 0;
-        document.getElementById("adminModal").classList.remove("hidden");
-        document.getElementById("adminPassInput").focus();
-      }
-    }
-
-    function closeAdminModal() {
-      document.getElementById("adminModal").classList.add("hidden");
-      document.getElementById("adminPassInput").value = "";
-    }
-
-    function checkAdminLogin() {
-      const pass = document.getElementById("adminPassInput").value;
-      if (pass === ADMIN_PASSWORD) {
-        closeAdminModal();
-        showAdminView();
-        showToast("👑 مرحباً أيها المدير");
-      } else {
-        showToast("❌ كلمة مرور خاطئة", "red");
-      }
-    }
-
-    // ============ View Switching ============
-    function showStudentLogin() {
-      document.getElementById("studentLoginScreen").classList.remove("hidden");
-      document.getElementById("studentView").classList.add("hidden");
-      document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("loggedStudentHeaderBadge").classList.add("hidden");
-    }
-
-    function showStudentView() {
-      document.getElementById("studentLoginScreen").classList.add("hidden");
-      document.getElementById("studentView").classList.remove("hidden");
-      document.getElementById("adminView").classList.add("hidden");
-      if (currentStudent) {
-        const badge = document.getElementById("loggedStudentHeaderBadge");
-        badge.textContent = currentStudent.name;
-        badge.classList.remove("hidden");
-      } else {
-        document.getElementById("loggedStudentHeaderBadge").classList.add("hidden");
-      }
-      document.getElementById("freeTrialBanner").classList.remove("hidden");
-      renderAnnouncements();
-      showYearsStep();
-    }
-
-    function showAdminView() {
-      document.getElementById("studentLoginScreen").classList.add("hidden");
-      document.getElementById("studentView").classList.add("hidden");
-      document.getElementById("adminView").classList.remove("hidden");
-      document.getElementById("loggedStudentHeaderBadge").classList.add("hidden");
-      refreshAdminAll();
-    }
-
-    function logoutAdmin() {
-      showStudentLogin();
-      renderPublicPage();
-    }
-
-    function resetAllToStudentLogin() {
-      currentStudent = null;
-      showStudentLogin();
-      renderPublicPage();
-    }
-
-    // ============ Login ============
-    function loginWithStudentCode(event) {
-      event.preventDefault();
-      const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
-      const student = state.students.find(s => s.code.toUpperCase() === code);
-      if (student) {
-        currentStudent = student;
-        showStudentView();
-        showToast(`مرحباً ${student.name} 🎉`);
-      } else {
-        showToast("❌ كود غير صحيح", "red");
-      }
-    }
-
-    function enterFreeTrialMode() {
-      currentStudent = null;
-      showStudentView();
-      showToast("🎉 مرحباً! جميع المواد مجانية");
-    }
-
-    // ============ Public Page ============
-    function renderPublicPage() {
-      document.getElementById("statSubjectsCount").textContent = state.subjects.length;
-      document.getElementById("statQuestionsCount").textContent = state.questions.length;
-      document.getElementById("statLecturesCount").textContent = state.lectures.length;
-      document.getElementById("statCardsCount").textContent = state.flashcards.length;
-
-      const box = document.getElementById("publicAnnouncementsBox");
-      if (state.announcements.length === 0) {
-        box.innerHTML = '<p class="text-slate-500 text-center py-2">لا إعلانات حالياً</p>';
-      } else {
-        box.innerHTML = state.announcements.slice(0, 3).map(a =>
-          `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">${escapeHtml(a.text)}</div>`
-        ).join("");
-      }
-    }
-
-    function renderAnnouncements() {
-      const list = document.getElementById("studentAnnouncementsList");
-      if (state.announcements.length === 0) {
-        list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا إعلانات حالياً</p>';
-      } else {
-        list.innerHTML = state.announcements.map(a =>
-          `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex justify-between items-center gap-2">
-            <span class="text-slate-200 text-sm">${escapeHtml(a.text)}</span>
-            <span class="text-[10px] text-slate-500">${escapeHtml(a.date || "")}</span>
-          </div>`
-        ).join("");
-      }
-      const waBtn = document.getElementById("whatsappChannelBtn");
-      if (state.payment.whatsappChannel) {
-        waBtn.href = state.payment.whatsappChannel;
-        waBtn.classList.remove("hidden");
-      } else {
-        waBtn.classList.add("hidden");
-      }
-    }
-
-    // ============ Years / Semesters / Subjects ============
-    function showYearsStep() {
-      document.getElementById("stepYearsView").classList.remove("hidden");
-      document.getElementById("stepSemestersView").classList.add("hidden");
-      document.getElementById("stepSubjectsView").classList.add("hidden");
-      document.getElementById("stepSubjectContentView").classList.add("hidden");
-      document.getElementById("academicExplorerTitle").textContent = "المكتبة الأكاديمية";
-      document.getElementById("academicExplorerSubtitle").textContent = "اختر السنة الدراسية";
-      document.getElementById("academicBreadcrumb").innerHTML = '<span>الرئيسية</span>';
-      renderYears();
-    }
-
-    function renderYears() {
-      const years = ["السنة الأولى","السنة الثانية","السنة الثالثة","السنة الرابعة","السنة الخامسة","السنة السادسة"];
-      const icons = ["🩺","💊","🦷","🔬","🧬","🎓"];
-      const colors = ["amber","blue","emerald","purple","pink","cyan"];
-      const grid = document.getElementById("stepYearsView");
-      grid.innerHTML = years.map((y, i) => {
-        const count = state.subjects.filter(s => s.year === y).length;
-        return `<button type="button" onclick="selectYear('${y}')" class="subject-card p-6 rounded-2xl bg-slate-950 border border-slate-800 text-right transition">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-3xl">${icons[i]}</span>
-            <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-${colors[i]}-500/20 text-${colors[i]}-400 border border-${colors[i]}-500/30">${count} مادة</span>
-          </div>
-          <h3 class="text-lg font-extrabold text-white">${y}</h3>
-          <p class="text-xs text-slate-400 mt-1">الفصل الأول والثاني</p>
-        </button>`;
-      }).join("");
-    }
-
-    let selectedYear = null;
-    function selectYear(year) {
-      selectedYear = year;
-      document.getElementById("stepYearsView").classList.add("hidden");
-      document.getElementById("stepSemestersView").classList.remove("hidden");
-      document.getElementById("academicExplorerTitle").textContent = year;
-      document.getElementById("academicExplorerSubtitle").textContent = "اختر الفصل الدراسي";
-      document.getElementById("academicBreadcrumb").innerHTML = `<span>${year}</span>`;
-    }
-
-    function showSemestersStep() {
-      document.getElementById("stepSemestersView").classList.remove("hidden");
-      document.getElementById("stepSubjectsView").classList.add("hidden");
-      document.getElementById("stepSubjectContentView").classList.add("hidden");
-    }
-
-    let selectedSemester = null;
-    function selectSemester(semester) {
-      selectedSemester = semester;
-      document.getElementById("stepSemestersView").classList.add("hidden");
-      document.getElementById("stepSubjectsView").classList.remove("hidden");
-      document.getElementById("academicExplorerTitle").textContent = selectedYear + " — " + semester;
-      document.getElementById("academicExplorerSubtitle").textContent = "اختر المادة";
-      document.getElementById("academicBreadcrumb").innerHTML = `<span>${selectedYear}</span><span class="text-slate-600">/</span><span>${semester}</span>`;
-      renderSubjects();
-    }
-
-    function showSubjectsStep() {
-      document.getElementById("stepSubjectsView").classList.remove("hidden");
-      document.getElementById("stepSubjectContentView").classList.add("hidden");
-      document.getElementById("academicExplorerTitle").textContent = selectedYear + " — " + selectedSemester;
-      document.getElementById("academicExplorerSubtitle").textContent = "اختر المادة";
-      document.getElementById("academicBreadcrumb").innerHTML = `<span>${selectedYear}</span><span class="text-slate-600">/</span><span>${selectedSemester}</span>`;
-    }
-
-    function renderSubjects() {
-      const subjects = state.subjects.filter(s => s.year === selectedYear && s.semester === selectedSemester);
-      const grid = document.getElementById("subjectsGrid");
-      if (subjects.length === 0) {
-        grid.innerHTML = '<div class="col-span-3 text-center py-12 text-slate-500">لا توجد مواد في هذا الفصل</div>';
-        return;
-      }
-      grid.innerHTML = subjects.map(s => {
-        const lecCount = state.lectures.filter(l => l.subjectId === s.id).length;
-        const fileCount = state.files.filter(f => f.subjectId === s.id).length;
-        const qCount = state.questions.filter(q => q.subjectId === s.id).length;
-        const fcCount = state.flashcards.filter(f => f.subjectId === s.id).length;
-        return `<button type="button" onclick="openSubject('${s.id}')" class="subject-card p-5 rounded-2xl bg-slate-950 border border-slate-800 text-right transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-2xl">📚</span>
-            <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">مجاني</span>
-          </div>
-          <h3 class="text-base font-extrabold text-white mb-2">${escapeHtml(s.name)}</h3>
-          <div class="flex flex-wrap gap-1.5 text-[10px]">
-            <span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400">🎥 ${lecCount}</span>
-            <span class="px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-400">📁 ${fileCount}</span>
-            <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">📝 ${qCount}</span>
-            <span class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-400">🃏 ${fcCount}</span>
-          </div>
-        </button>`;
-      }).join("");
-    }
-
-    function openSubject(id) {
-      currentSubject = state.subjects.find(s => s.id === id);
-      if (!currentSubject) return;
-      document.getElementById("stepSubjectsView").classList.add("hidden");
-      document.getElementById("stepSubjectContentView").classList.remove("hidden");
-      document.getElementById("currentSubjectTitle").textContent = currentSubject.name;
-      document.getElementById("academicBreadcrumb").innerHTML = `<span>${selectedYear}</span><span class="text-slate-600">/</span><span>${selectedSemester}</span><span class="text-slate-600">/</span><span class="text-white">${currentSubject.name}</span>`;
-      switchSubjectTab("lectures");
-    }
-
-    // ============ Subject Tabs ============
-    function switchSubjectTab(tab) {
-      const tabs = ["lectures","files","exams","flashcards"];
-      tabs.forEach(t => {
-        const btn = document.getElementById("subTab" + t.charAt(0).toUpperCase() + t.slice(1));
-        const pane = document.getElementById("subject" + t.charAt(0).toUpperCase() + t.slice(1) + "Pane");
-        if (t === tab) {
-          btn.classList.add("tab-active");
-          pane.classList.remove("hidden");
-        } else {
-          btn.classList.remove("tab-active");
-          btn.classList.add("text-slate-400");
-          pane.classList.add("hidden");
-        }
-      });
-      if (tab === "lectures") renderLectures();
-      if (tab === "files") renderFiles();
-      if (tab === "exams") renderExamsTab();
-      if (tab === "flashcards") renderFlashcards();
-    }
-
-    function renderLectures() {
-      const list = document.getElementById("subjectLecturesPane");
-      const lecs = state.lectures.filter(l => l.subjectId === currentSubject.id);
-      if (lecs.length === 0) {
-        list.innerHTML = '<div class="text-center py-8 text-slate-500 text-sm">لا توجد محاضرات بعد</div>';
-        return;
-      }
-      list.innerHTML = lecs.map(l =>
-        `<a href="${l.url}" target="_blank" rel="noopener" class="block p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500 transition group">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">🎥</div>
-              <div>
-                <h4 class="font-bold text-white group-hover:text-amber-400">${escapeHtml(l.title)}</h4>
-                <p class="text-xs text-slate-400 ltr-text">${escapeHtml(l.url.substring(0, 50))}...</p>
-              </div>
-            </div>
-            <span class="text-amber-400">↗</span>
-          </div>
-        </a>`
-      ).join("");
-    }
-
-    function filterFilesCategory(cat) {
-      currentFileCategory = cat;
-      document.querySelectorAll(".file-cat-btn").forEach(b => {
-        if (b.dataset.cat === cat) {
-          b.className = "file-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40";
-        } else {
-          b.className = "file-cat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700";
-        }
-      });
-      renderFiles();
-    }
-
-    function renderFiles() {
-      const list = document.getElementById("subjectFilesList");
-      let files = state.files.filter(f => f.subjectId === currentSubject.id);
-      if (currentFileCategory !== "الكل") files = files.filter(f => f.category === currentFileCategory);
-      if (files.length === 0) {
-        list.innerHTML = '<div class="col-span-2 text-center py-8 text-slate-500 text-sm">لا توجد ملفات</div>';
-        return;
-      }
-      list.innerHTML = files.map(f =>
-        `<a href="${f.url}" target="_blank" rel="noopener" class="block p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 transition group">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">📄</div>
-            <div class="flex-1 min-w-0">
-              <h4 class="font-bold text-white group-hover:text-emerald-400 truncate">${escapeHtml(f.title)}</h4>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">${escapeHtml(f.category)}</span>
-            </div>
-            <span class="text-emerald-400">↗</span>
-          </div>
-        </a>`
-      ).join("");
-    }
-
-    function renderExamsTab() {
-      const sel = document.getElementById("modelSelect");
-      const qs = state.questions.filter(q => q.subjectId === currentSubject.id);
-      const models = [...new Set(qs.map(q => q.model))];
-      if (models.length === 0) {
-        sel.innerHTML = '<option value="">لا توجد اختبارات</option>';
-        return;
-      }
-      sel.innerHTML = models.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)} (${qs.filter(q=>q.model===m).length} سؤال)</option>`).join("");
-    }
-
-    // ============ Flashcards ============
-    function renderFlashcards() {
-      const empty = document.getElementById("flashcardsEmpty");
-      const viewer = document.getElementById("flashcardsViewer");
-      currentFlashcards = state.flashcards.filter(f => f.subjectId === currentSubject.id);
-      if (currentFlashcards.length === 0) {
-        empty.classList.remove("hidden");
-        viewer.classList.add("hidden");
-        return;
-      }
-      empty.classList.add("hidden");
-      viewer.classList.remove("hidden");
-      currentFlashcardIndex = 0;
-      currentFlashcardsKnown = new Set();
-      showFlashcard();
-    }
-
-    function showFlashcard() {
-      const card = currentFlashcards[currentFlashcardIndex];
-      if (!card) return;
-      document.getElementById("flashcardCounter").textContent = `${currentFlashcardIndex + 1} / ${currentFlashcards.length}`;
-      document.getElementById("flashcardCategory").textContent = card.category || "";
-      document.getElementById("flashcardTerm").textContent = card.term;
-      document.getElementById("flashcardDefinition").textContent = card.definition;
-      document.getElementById("flashcardArabic").textContent = card.arabic || "";
-      document.getElementById("flashcardEl").classList.remove("flipped");
-      const knownBtn = document.getElementById("flashcardKnownBtn");
-      if (currentFlashcardsKnown.has(currentFlashcardIndex)) {
-        knownBtn.textContent = "✓ معروفة";
-        knownBtn.className = "px-4 py-3 rounded-xl bg-amber-600 text-slate-950 font-bold text-sm";
-      } else {
-        knownBtn.textContent = "✓ أعرفها";
-        knownBtn.className = "px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm";
-      }
-    }
-
-    function flipFlashcard() {
-      document.getElementById("flashcardEl").classList.toggle("flipped");
-    }
-
-    function nextFlashcard() {
-      if (currentFlashcardIndex < currentFlashcards.length - 1) {
-        currentFlashcardIndex++;
-        showFlashcard();
-      } else {
-        showToast("🎉 خلصت كل المصطلحات!");
-      }
-    }
-
-    function prevFlashcard() {
-      if (currentFlashcardIndex > 0) {
-        currentFlashcardIndex--;
-        showFlashcard();
-      }
-    }
-
-    function markFlashcardKnown() {
-      currentFlashcardsKnown.add(currentFlashcardIndex);
-      showToast("✅ تم تسجيلها");
-      setTimeout(nextFlashcard, 300);
-    }
-
-    // ============ Global Search ============
-    function globalSearch(query) {
-      const results = document.getElementById("globalSearchResults");
-      if (!query.trim()) { results.classList.add("hidden"); results.innerHTML = ""; return; }
-      const q = query.toLowerCase();
-      const found = [];
-      state.subjects.forEach(s => {
-        if (s.name.toLowerCase().includes(q)) found.push({ type: "مادة", label: s.name, action: () => { selectedYear = s.year; selectedSemester = s.semester; showStudentView(); openSubject(s.id); } });
-      });
-      state.lectures.forEach(l => {
-        if (l.title.toLowerCase().includes(q)) {
-          const sub = state.subjects.find(s => s.id === l.subjectId);
-          found.push({ type: "محاضرة", label: l.title + (sub ? " — " + sub.name : ""), action: () => window.open(l.url, "_blank") });
-        }
-      });
-      state.flashcards.forEach(f => {
-        if (f.term.toLowerCase().includes(q) || (f.arabic && f.arabic.includes(query)) || f.definition.toLowerCase().includes(q)) {
-          const sub = state.subjects.find(s => s.id === f.subjectId);
-          found.push({ type: "مصطلح", label: f.term + " — " + (f.arabic || f.definition.substring(0, 40)), action: () => { if (sub) { selectedYear = sub.year; selectedSemester = sub.semester; openSubject(sub.id); switchSubjectTab("flashcards"); } } });
-        }
-      });
-      if (found.length === 0) {
-        results.innerHTML = '<p class="text-slate-500 text-center py-3 text-xs">لا نتائج</p>';
-      } else {
-        results.innerHTML = found.slice(0, 10).map((r, i) =>
-          `<button type="button" onclick="(function(){ const f = window._searchActions[${i}]; if (f) f(); })()" class="w-full text-right p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500 transition">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs text-slate-300">${escapeHtml(r.label)}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-400">${r.type}</span>
-            </div>
-          </button>`
-        ).join("");
-      }
-      results.classList.remove("hidden");
-      window._searchActions = found.map(f => f.action);
-    }
-
-    // ============ Exam Logic ============
-    function startExam() {
-      const model = document.getElementById("modelSelect").value;
-      const mode = document.getElementById("modeSelect").value;
-      const duration = parseInt(document.getElementById("durationInput").value) || 45;
-      if (!model) { showToast("لا يوجد اختبار", "red"); return; }
-      const qs = state.questions.filter(q => q.subjectId === currentSubject.id && q.model === model);
-      if (qs.length === 0) { showToast("لا توجد أسئلة", "red"); return; }
-      currentExam = {
-        questions: qs,
-        answers: new Array(qs.length).fill(null),
-        flags: new Array(qs.length).fill(false),
-        currentIndex: 0,
-        mode,
-        duration,
-        startTime: Date.now(),
-        endTime: Date.now() + duration * 60000,
-        paused: false,
-        pausedAt: 0
-      };
-      document.getElementById("academicExplorerCard").classList.add("hidden");
-      document.getElementById("examRunner").classList.remove("hidden");
-      document.getElementById("resultScreen").classList.add("hidden");
-      renderExamQuestion();
-      startExamTimer();
-    }
-
-    function startExamTimer() {
-      if (examTimer) clearInterval(examTimer);
-      examTimer = setInterval(() => {
-        if (!currentExam || currentExam.paused) return;
-        const remaining = Math.max(0, Math.floor((currentExam.endTime - Date.now()) / 1000));
-        const min = Math.floor(remaining / 60);
-        const sec = remaining % 60;
-        document.getElementById("timerDisplay").textContent = `${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
-        if (remaining <= 0) {
-          clearInterval(examTimer);
-          finishExam();
-        }
-      }, 1000);
-    }
-
-    function renderExamQuestion() {
-      const q = currentExam.questions[currentExam.currentIndex];
-      const idx = currentExam.currentIndex;
-      document.getElementById("questionProgressText").textContent = `سؤال ${idx + 1} من ${currentExam.questions.length}`;
-      document.getElementById("questionCategoryBadge").textContent = q.model;
-      document.getElementById("questionText").textContent = q.text;
-      document.getElementById("prevBtn").disabled = idx === 0;
-      document.getElementById("nextBtn").textContent = idx === currentExam.questions.length - 1 ? "إنهاء" : "التالي";
-      const flagBtn = document.getElementById("flagBtn");
-      if (currentExam.flags[idx]) {
-        flagBtn.classList.add("bg-amber-500/20","text-amber-400","border-amber-500");
-      } else {
-        flagBtn.classList.remove("bg-amber-500/20","text-amber-400","border-amber-500");
-      }
-      const imgBox = document.getElementById("questionImageBox");
-      if (q.image) {
-        imgBox.classList.remove("hidden");
-        document.getElementById("questionImageDisplay").src = q.image;
-      } else {
-        imgBox.classList.add("hidden");
-      }
-      const optsContainer = document.getElementById("optionsContainer");
-      const labels = ["A","B","C","D"];
-      optsContainer.innerHTML = q.options.map((opt, i) => {
-        const selected = currentExam.answers[idx] === i;
-        let cls = "option-btn w-full text-right p-4 rounded-xl text-white text-sm ltr-text";
-        if (selected) cls += " option-selected";
-        if (currentExam.mode === "practice" && currentExam.answers[idx] !== null) {
-          if (i === q.correct) cls += " option-correct";
-          else if (i === currentExam.answers[idx]) cls += " option-wrong";
-        }
-        return `<button type="button" class="${cls}" onclick="selectOption(${i})" ${currentExam.mode === "practice" && currentExam.answers[idx] !== null ? "disabled" : ""}>
-          <span class="font-bold mr-2 text-amber-400">${labels[i]}.</span> ${escapeHtml(opt)}
-        </button>`;
-      }).join("");
-      const expBox = document.getElementById("instantExplanationBox");
-      if (currentExam.mode === "practice" && currentExam.answers[idx] !== null) {
-        expBox.classList.remove("hidden");
-        document.getElementById("instantExplanationText").textContent = q.explanation;
-      } else {
-        expBox.classList.add("hidden");
-      }
-      renderNavGrid();
-    }
-
-    function renderNavGrid() {
-      const grid = document.getElementById("navGrid");
-      grid.innerHTML = currentExam.questions.map((_, i) => {
-        let cls = "w-9 h-9 rounded-lg text-xs font-bold transition";
-        if (i === currentExam.currentIndex) cls += " bg-amber-500 text-slate-950 ring-2 ring-amber-300";
-        else if (currentExam.answers[i] !== null) cls += " bg-blue-600 text-white";
-        else cls += " bg-slate-800 text-slate-300";
-        if (currentExam.flags[i]) cls += " ring-1 ring-amber-400";
-        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
-      }).join("");
-    }
-
-    function selectOption(i) {
-      const idx = currentExam.currentIndex;
-      currentExam.answers[idx] = i;
-      if (currentExam.mode === "practice") {
-        renderExamQuestion();
-      } else {
-        renderExamQuestion();
-        setTimeout(() => { if (currentExam && idx < currentExam.questions.length - 1) nextQuestion(); }, 200);
-      }
-    }
-
-    function nextQuestion() {
-      if (currentExam.currentIndex < currentExam.questions.length - 1) {
-        currentExam.currentIndex++;
-        renderExamQuestion();
-      } else {
-        finishExam();
-      }
-    }
-
-    function prevQuestion() {
-      if (currentExam.currentIndex > 0) {
-        currentExam.currentIndex--;
-        renderExamQuestion();
-      }
-    }
-
-    function jumpToQuestion(i) {
-      currentExam.currentIndex = i;
-      renderExamQuestion();
-    }
-
-    function toggleFlag() {
-      const idx = currentExam.currentIndex;
-      currentExam.flags[idx] = !currentExam.flags[idx];
-      renderExamQuestion();
-    }
-
-    function togglePause() {
-      if (!currentExam) return;
-      currentExam.paused = !currentExam.paused;
-      document.getElementById("pauseBtn").textContent = currentExam.paused ? "استئناف" : "إيقاف مؤقت";
-      if (currentExam.paused) {
-        currentExam.pausedAt = Date.now();
-      } else {
-        const pausedDuration = Date.now() - currentExam.pausedAt;
-        currentExam.endTime += pausedDuration;
-      }
-    }
-
-    function finishExam() {
-      if (examTimer) clearInterval(examTimer);
-      const qs = currentExam.questions;
-      const answers = currentExam.answers;
-      let correct = 0;
-      qs.forEach((q, i) => { if (answers[i] === q.correct) correct++; });
-      const pct = Math.round((correct / qs.length) * 100);
-      document.getElementById("examRunner").classList.add("hidden");
-      document.getElementById("resultScreen").classList.remove("hidden");
-      document.getElementById("resultStudentName").textContent = currentStudent ? currentStudent.name : "طالب";
-      document.getElementById("scorePercentage").textContent = pct + "%";
-      const grade = pct >= 90 ? "امتياز 🌟" : pct >= 80 ? "جيد جداً ⭐" : pct >= 70 ? "جيد ✅" : pct >= 60 ? "مقبول" : "بحاجة لمراجعة 📚";
-      document.getElementById("studentGradeLabel").textContent = grade;
-      document.getElementById("scoreSummaryText").textContent = `${correct} من ${qs.length} إجابة صحيحة`;
-      const review = document.getElementById("reviewContainer");
-      review.innerHTML = qs.map((q, i) => {
-        const user = answers[i];
-        const isCorrect = user === q.correct;
-        const labels = ["A","B","C","D"];
-        return `<div class="p-4 rounded-xl bg-slate-950 border ${isCorrect ? 'border-emerald-700' : 'border-red-700'}">
-          <p class="text-sm font-bold text-white mb-2 ltr-text">${i + 1}. ${escapeHtml(q.text)}</p>
-          <div class="space-y-1 text-xs">
-            ${q.options.map((opt, j) => {
-              let cls = "p-2 rounded-lg ";
-              if (j === q.correct) cls += "bg-emerald-950 text-emerald-300 border border-emerald-700";
-              else if (j === user) cls += "bg-red-950 text-red-300 border border-red-700";
-              else cls += "bg-slate-900 text-slate-400";
-              return `<div class="${cls} ltr-text">${labels[j]}. ${escapeHtml(opt)}</div>`;
-            }).join("")}
-          </div>
-          ${q.explanation ? `<p class="text-xs text-blue-300 mt-2 ltr-text">💡 ${escapeHtml(q.explanation)}</p>` : ""}
-        </div>`;
-      }).join("");
-    }
-
-    function resetToHome() {
-      document.getElementById("resultScreen").classList.add("hidden");
-      document.getElementById("academicExplorerCard").classList.remove("hidden");
-      currentExam = null;
-      if (currentSubject) openSubject(currentSubject.id);
-    }
-
-    // ============ Admin ============
-    function switchAdminTab(tab) {
-      const tabs = ["subjects","students","smartfeed","content","questions","flashcards","announcements"];
-      tabs.forEach(t => {
-        const btn = document.getElementById("admTab" + t.charAt(0).toUpperCase() + t.slice(1));
-        const pane = document.getElementById("adminPane" + t.charAt(0).toUpperCase() + t.slice(1));
-        if (t === tab) {
-          btn.classList.add("tab-active");
-          pane.classList.remove("hidden");
-        } else {
-          btn.classList.remove("tab-active");
-          pane.classList.add("hidden");
-        }
-      });
-    }
-
-    function refreshAdminAll() {
-      document.getElementById("admBadgeSubjects").textContent = state.subjects.length;
-      document.getElementById("admBadgeStudents").textContent = state.students.length;
-      document.getElementById("admBadgeQuestions").textContent = state.questions.length;
-      document.getElementById("admBadgeFlashcards").textContent = state.flashcards.length;
-      renderAdminSubjects();
-      renderAdminStudents();
-      renderAdminLectures();
-      renderAdminFiles();
-      renderAdminQuestions();
-      renderAdminFlashcards();
-      renderAdminAnnouncements();
-      populateAdminSelects();
-      document.getElementById("adminPasswordEditInput").value = ADMIN_PASSWORD;
-      document.getElementById("ghTokenInput").value = localStorage.getItem("gh_token") || "";
-      document.getElementById("whatsappChannelUrlInput").value = state.payment.whatsappChannel || "";
-    }
-
-    function populateAdminSelects() {
-      const opts = state.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
-      ["lecSubjectSelect","fileSubjectSelect","qSubjectSelect","fcSubjectSelect","bulkQSubjectSelect","bulkFlashSubjectSelect"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = opts;
-      });
-    }
-
-    function renderAdminSubjects() {
-      const list = document.getElementById("adminSubjectsList");
-      if (state.subjects.length === 0) {
-        list.innerHTML = '<p class="text-slate-500 text-center py-4 text-sm">لا مواد</p>';
-        return;
-      }
-      list.innerHTML = state.subjects.map(s =>
-        `<div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <h4 class="font-bold text-white text-sm">${escapeHtml(s.name)}</h4>
-              <p class="text-xs text-slate-400">${escapeHtml(s.year)} — ${escapeHtml(s.semester)}</p>
-            </div>
-            <button type="button" onclick="deleteSubject('${s.id}')" class="px-2 py-1 rounded bg-red-950 text-red-300 text-xs">حذف</button>
-          </div>
-          <div class="flex flex-wrap gap-1.5 text-[10px] text-slate-400">
-            <span>🎥 ${state.lectures.filter(l=>l.subjectId===s.id).length}</span>
-            <span>📁 ${state.files.filter(f=>f.subjectId===s.id).length}</span>
-            <span>📝 ${state.questions.filter(q=>q.subjectId===s.id).length}</span>
-            <span>🃏 ${state.flashcards.filter(f=>f.subjectId===s.id).length}</span>
-          </div>
-        </div>`
-      ).join("");
-    }
-
-    function addSubject(event) {
-      event.preventDefault();
-      const year = document.getElementById("subYearInput").value;
-      const semester = document.getElementById("subSemesterInput").value;
-      const name = document.getElementById("subNameInput").value.trim();
-      if (!name) return;
-      const id = "sub_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-      state.subjects.push({ id, year, semester, name });
-      saveState();
-      document.getElementById("subNameInput").value = "";
-      showToast("✅ تم إضافة المادة");
-      refreshAdminAll();
-      renderPublicPage();
-    }
-
-    function deleteSubject(id) {
-      if (!confirm("حذف المادة وكل محتواها؟")) return;
-      state.subjects = state.subjects.filter(s => s.id !== id);
-      state.lectures = state.lectures.filter(l => l.subjectId !== id);
-      state.files = state.files.filter(f => f.subjectId !== id);
-      state.questions = state.questions.filter(q => q.subjectId !== id);
-      state.flashcards = state.flashcards.filter(f => f.subjectId !== id);
-      saveState();
-      showToast("🗑️ تم الحذف");
-      refreshAdminAll();
-    }
-
-    function renderAdminStudents() {
-      const body = document.getElementById("adminStudentsTableBody");
-      if (state.students.length === 0) {
-        body.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-slate-500 text-xs">لا طلاب</td></tr>';
-        return;
-      }
-      body.innerHTML = state.students.map((s, i) =>
-        `<tr>
-          <td class="py-2 px-3 text-white text-xs">${escapeHtml(s.name)}</td>
-          <td class="py-2 px-3 text-slate-400 font-mono text-xs">${escapeHtml(s.studentId)}</td>
-          <td class="py-2 px-3 text-slate-400 text-xs">${escapeHtml(s.year)}</td>
-          <td class="py-2 px-3 text-amber-400 font-mono text-xs">${escapeHtml(s.code)}</td>
-          <td class="py-2 px-3">
-            <button type="button" onclick="deleteStudent(${i})" class="px-2 py-1 rounded bg-red-950 text-red-300 text-xs">حذف</button>
-          </td>
-        </tr>`
-      ).join("");
-    }
-
-    function adminCreateStudentDirect(event) {
-      event.preventDefault();
-      const name = document.getElementById("admNewStuName").value.trim();
-      const sid = document.getElementById("admNewStuId").value.trim();
-      const year = document.getElementById("admNewStuYear").value;
-      if (!name || !sid) return;
-      const code = "MED-" + Math.floor(1000 + Math.random() * 9000);
-      state.students.push({ name, studentId: sid, year, code, approved: true, results: [] });
-      saveState();
-      document.getElementById("admNewStuName").value = "";
-      document.getElementById("admNewStuId").value = "";
-      showToast(`✅ الطالب أضيف — الكود: ${code}`);
-      refreshAdminAll();
-    }
-
-    function deleteStudent(i) {
-      if (!confirm("حذف الطالب؟")) return;
-      state.students.splice(i, 1);
-      saveState();
-      refreshAdminAll();
-    }
-
-    function renderAdminLectures() {
-      const list = document.getElementById("adminLecturesList");
-      if (state.lectures.length === 0) {
-        list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا محاضرات</p>';
-        return;
-      }
-      list.innerHTML = state.lectures.map((l, i) => {
-        const sub = state.subjects.find(s => s.id === l.subjectId);
-        return `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs">
-          <div class="flex-1 min-w-0">
-            <p class="font-bold text-white truncate">${escapeHtml(l.title)}</p>
-            <p class="text-[10px] text-slate-400">${sub ? escapeHtml(sub.name) : "؟"}</p>
-          </div>
-          <button type="button" onclick="deleteLecture(${i})" class="text-red-400">✕</button>
-        </div>`;
-      }).join("");
-    }
-
-    function addLecture(event) {
-      event.preventDefault();
-      const subjectId = document.getElementById("lecSubjectSelect").value;
-      const title = document.getElementById("lecTitleInput").value.trim();
-      const url = document.getElementById("lecUrlInput").value.trim();
-      if (!subjectId || !title || !url) return;
-      state.lectures.push({ id: "lec_" + Date.now(), subjectId, title, url });
-      saveState();
-      document.getElementById("lecTitleInput").value = "";
-      document.getElementById("lecUrlInput").value = "";
-      showToast("✅ تم إضافة المحاضرة");
-      refreshAdminAll();
-    }
-
-    function deleteLecture(i) {
-      state.lectures.splice(i, 1);
-      saveState();
-      refreshAdminAll();
-    }
-
-    function renderAdminFiles() {
-      const list = document.getElementById("adminFilesList");
-      if (state.files.length === 0) {
-        list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا ملفات</p>';
-        return;
-      }
-      list.innerHTML = state.files.map((f, i) => {
-        const sub = state.subjects.find(s => s.id === f.subjectId);
-        return `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs">
-          <div class="flex-1 min-w-0">
-            <p class="font-bold text-white truncate">${escapeHtml(f.title)}</p>
-            <p class="text-[10px] text-slate-400">${sub ? escapeHtml(sub.name) : "؟"} — ${escapeHtml(f.category)}</p>
-          </div>
-          <button type="button" onclick="deleteFile(${i})" class="text-red-400">✕</button>
-        </div>`;
-      }).join("");
-    }
-
-    function addStudyFile(event) {
-      event.preventDefault();
-      const subjectId = document.getElementById("fileSubjectSelect").value;
-      const category = document.getElementById("fileCategorySelect").value;
-      const title = document.getElementById("fileTitleInput").value.trim();
-      const url = document.getElementById("fileUrlInput").value.trim();
-      if (!subjectId || !title || !url) return;
-      state.files.push({ id: "file_" + Date.now(), subjectId, category, title, url });
-      saveState();
-      document.getElementById("fileTitleInput").value = "";
-      document.getElementById("fileUrlInput").value = "";
-      showToast("✅ تم إضافة الملف");
-      refreshAdminAll();
-    }
-
-    function deleteFile(i) {
-      state.files.splice(i, 1);
-      saveState();
-      refreshAdminAll();
-    }
-
-    function renderAdminQuestions() {
-      document.getElementById("adminQCount").textContent = state.questions.length;
-      const list = document.getElementById("adminQuestionsList");
-      if (state.questions.length === 0) {
-        list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا أسئلة</p>';
-        return;
-      }
-      list.innerHTML = state.questions.slice().reverse().map((q, i) => {
-        const realIdx = state.questions.length - 1 - i;
-        const sub = state.subjects.find(s => s.id === q.subjectId);
-        return `<div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[10px] text-amber-400">${sub ? escapeHtml(sub.name) : "؟"} — ${escapeHtml(q.model)}</span>
-            <button type="button" onclick="deleteQuestion(${realIdx})" class="text-red-400">✕</button>
-          </div>
-          <p class="text-white ltr-text">${escapeHtml(q.text.substring(0, 120))}${q.text.length > 120 ? "..." : ""}</p>
-        </div>`;
-      }).join("");
-    }
-
-    let adminQuestionImageData = "";
-    function handleQuestionImageUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        adminQuestionImageData = e.target.result;
-        document.getElementById("adminImagePreviewBox").classList.remove("hidden");
-        document.getElementById("adminImagePreview").src = adminQuestionImageData;
-        document.getElementById("qImageUrl").value = "";
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function previewImageUrlInput() {
-      const url = document.getElementById("qImageUrl").value.trim();
-      if (url) {
-        adminQuestionImageData = url;
-        document.getElementById("adminImagePreviewBox").classList.remove("hidden");
-        document.getElementById("adminImagePreview").src = url;
-      }
-    }
-
-    function clearAdminQuestionImage() {
-      adminQuestionImageData = "";
-      document.getElementById("adminImagePreviewBox").classList.add("hidden");
-      document.getElementById("qImageFile").value = "";
-      document.getElementById("qImageUrl").value = "";
-    }
-
-    function addQuestion(event) {
-      event.preventDefault();
-      const subjectId = document.getElementById("qSubjectSelect").value;
-      const model = document.getElementById("qModel").value.trim();
-      const text = document.getElementById("qText").value.trim();
-      const correct = parseInt(document.getElementById("qCorrect").value);
-      const options = [0,1,2,3].map(i => document.getElementById("opt" + i).value.trim());
-      const explanation = document.getElementById("qExp").value.trim();
-      if (!subjectId || !model || !text || options.some(o => !o)) { showToast("أكمل كل الحقول", "amber"); return; }
-      state.questions.push({ subjectId, model, text, options, correct, explanation, image: adminQuestionImageData || "" });
-      saveState();
-      document.getElementById("qText").value = "";
-      document.getElementById("qExp").value = "";
-      [0,1,2,3].forEach(i => document.getElementById("opt" + i).value = "");
-      clearAdminQuestionImage();
-      showToast("✅ تم إضافة السؤال");
-      refreshAdminAll();
-      renderPublicPage();
-    }
-
-    function deleteQuestion(i) {
-      state.questions.splice(i, 1);
-      saveState();
-      refreshAdminAll();
-    }
-
-    function clearAllQuestionsConfirm() {
-      if (!confirm("حذف جميع الأسئلة؟")) return;
-      state.questions = [];
-      saveState();
-      refreshAdminAll();
-    }
-
-    // ============ Admin Flashcards ============
-    function renderAdminFlashcards() {
-      document.getElementById("adminFCCount").textContent = state.flashcards.length;
-      const list = document.getElementById("adminFlashcardsList");
-      if (state.flashcards.length === 0) {
-        list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا مصطلحات بعد — استخدم التغذية السريعة أو النموذج أعلاه</p>';
-        return;
-      }
-      list.innerHTML = state.flashcards.map((f, i) => {
-        const sub = state.subjects.find(s => s.id === f.subjectId);
-        return `<div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[10px] text-purple-400">${sub ? escapeHtml(sub.name) : "؟"} ${f.category ? "— " + escapeHtml(f.category) : ""}</span>
-            <button type="button" onclick="deleteFlashcard(${i})" class="text-red-400">✕</button>
-          </div>
-          <p class="font-bold text-white ltr-text">${escapeHtml(f.term)}</p>
-          <p class="text-slate-400 text-[11px] ltr-text">${escapeHtml(f.definition.substring(0, 100))}${f.definition.length > 100 ? "..." : ""}</p>
-          ${f.arabic ? `<p class="text-amber-400 text-[11px]">${escapeHtml(f.arabic)}</p>` : ""}
-        </div>`;
-      }).join("");
-    }
-
-    function addFlashcardManual(event) {
-      event.preventDefault();
-      const subjectId = document.getElementById("fcSubjectSelect").value;
-      const term = document.getElementById("fcTermInput").value.trim();
-      const definition = document.getElementById("fcDefinitionInput").value.trim();
-      const arabic = document.getElementById("fcArabicInput").value.trim();
-      const category = document.getElementById("fcCategoryInput").value.trim();
-      if (!subjectId || !term || !definition) { showToast("أكمل الحقول المطلوبة", "amber"); return; }
-      state.flashcards.push({ subjectId, term, definition, arabic, category });
-      saveState();
-      document.getElementById("fcTermInput").value = "";
-      document.getElementById("fcDefinitionInput").value = "";
-      document.getElementById("fcArabicInput").value = "";
-      document.getElementById("fcCategoryInput").value = "";
-      showToast("✅ تم إضافة المصطلح");
-      refreshAdminAll();
-      renderPublicPage();
-    }
-
-    function deleteFlashcard(i) {
-      state.flashcards.splice(i, 1);
-      saveState();
-      refreshAdminAll();
-    }
-
-    function clearAllFlashcardsConfirm() {
-      if (!confirm("حذف جميع المصطلحات؟")) return;
-      state.flashcards = [];
-      saveState();
-      refreshAdminAll();
-      renderPublicPage();
-    }
-
-    function processBulkFlashcardsJSON() {
-      const input = document.getElementById("bulkFlashcardsJsonInput").value.trim();
-      const subjectId = document.getElementById("bulkFlashSubjectSelect").value;
-      const defaultCat = document.getElementById("bulkFlashDefaultCategory").value.trim();
-      if (!input) { showToast("الصق JSON أولاً", "amber"); return; }
-      if (!subjectId) { showToast("اختر مادة", "amber"); return; }
-      try {
-        const arr = JSON.parse(input);
-        if (!Array.isArray(arr)) throw new Error("Not array");
-        let added = 0;
-        arr.forEach(item => {
-          if (item.term && item.definition) {
-            state.flashcards.push({
-              subjectId,
-              term: String(item.term).trim(),
-              definition: String(item.definition).trim(),
-              arabic: item.arabic ? String(item.arabic).trim() : "",
-              category: item.category ? String(item.category).trim() : defaultCat
-            });
-            added++;
-          }
-        });
-        saveState();
-        document.getElementById("bulkFlashcardsJsonInput").value = "";
-        showToast(`✅ تم إضافة ${added} مصطلح`);
-        refreshAdminAll();
-        renderPublicPage();
-      } catch (e) {
-        showToast("❌ خطأ في JSON: " + e.message, "red");
-      }
-    }
-
-    function processBulkFlashcardsHTML(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const subjectId = document.getElementById("bulkFlashSubjectSelect").value;
-      const defaultCat = document.getElementById("bulkFlashDefaultCategory").value.trim();
-      if (!subjectId) { showToast("اختر مادة أولاً", "amber"); event.target.value = ""; return; }
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const html = e.target.result;
-          const doc = new DOMParser().parseFromString(html, "text/html");
-          let added = 0;
-          // محاولة قراءة من HTML: نبحث عن بطاقات فيها term/definition
-          // صيغة 1: عناصر فيها data-term, data-definition
-          doc.querySelectorAll("[data-term]").forEach(el => {
-            const term = el.getAttribute("data-term");
-            const def = el.getAttribute("data-definition") || el.getAttribute("data-def") || el.textContent;
-            const arabic = el.getAttribute("data-arabic") || "";
-            const category = el.getAttribute("data-category") || defaultCat;
-            if (term && def) {
-              state.flashcards.push({ subjectId, term: term.trim(), definition: def.trim(), arabic: arabic.trim(), category });
-              added++;
-            }
-          });
-          // صيغة 2: .flashcard أو .card مع .term/.definition
-          if (added === 0) {
-            doc.querySelectorAll(".flashcard, .term-card, .card").forEach(el => {
-              const termEl = el.querySelector(".term, .front, h3, h2");
-              const defEl = el.querySelector(".definition, .back, p");
-              if (termEl && defEl) {
-                const term = termEl.textContent.trim();
-                const def = defEl.textContent.trim();
-                if (term && def && term !== def) {
-                  state.flashcards.push({ subjectId, term, definition: def, arabic: "", category: defaultCat });
-                  added++;
-                }
-              }
-            });
-          }
-          // صيغة 3: جدول
-          if (added === 0) {
-            doc.querySelectorAll("tr").forEach(tr => {
-              const tds = tr.querySelectorAll("td");
-              if (tds.length >= 2) {
-                const term = tds[0].textContent.trim();
-                const def = tds[1].textContent.trim();
-                const arabic = tds[2] ? tds[2].textContent.trim() : "";
-                if (term && def) {
-                  state.flashcards.push({ subjectId, term, definition: def, arabic, category: defaultCat });
-                  added++;
-                }
-              }
-            });
-          }
-          if (added === 0) {
-            showToast("⚠️ لم يتم العثور على بطاقات — استخدم HTML فيه [data-term] أو .flashcard", "amber");
-          } else {
-            saveState();
-            showToast(`✅ تم استخراج ${added} مصطلح من HTML`);
-            refreshAdminAll();
-            renderPublicPage();
-          }
-        } catch (err) {
-          showToast("❌ فشل تحليل الملف", "red");
-        }
-        event.target.value = "";
-      };
-      reader.readAsText(file);
-    }
-
-    // ============ Smart Feed ============
-    function importFromRemoteFeedUrl() {
-      const url = document.getElementById("smartFeedUrlInput").value.trim();
-      if (!url) { showToast("أدخل رابط", "amber"); return; }
-      showToast("📥 جاري السحب...", "blue");
-      fetch(url)
-        .then(r => r.text())
-        .then(text => {
-          // محاولة JSON
-          try {
-            const data = JSON.parse(text);
-            processFeedObject(data);
-          } catch {
-            showToast("❌ الملف ليس JSON صالح", "red");
-          }
-        })
-        .catch(() => showToast("❌ فشل الاتصال", "red"));
-    }
-
-    function processFeedObject(data) {
-      let subjectsAdded = 0, lecturesAdded = 0, filesAdded = 0, questionsAdded = 0, flashcardsAdded = 0;
-      if (data.subjects && Array.isArray(data.subjects)) {
-        data.subjects.forEach(s => {
-          if (!s.id) s.id = "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-          if (!state.subjects.find(x => x.id === s.id)) {
-            state.subjects.push(s);
-            subjectsAdded++;
-          }
-        });
-      }
-      if (data.lectures && Array.isArray(data.lectures)) {
-        data.lectures.forEach(l => { state.lectures.push(l); lecturesAdded++; });
-      }
-      if (data.files && Array.isArray(data.files)) {
-        data.files.forEach(f => { state.files.push(f); filesAdded++; });
-      }
-      if (data.questions && Array.isArray(data.questions)) {
-        data.questions.forEach(q => { state.questions.push(q); questionsAdded++; });
-      }
-      if (data.flashcards && Array.isArray(data.flashcards)) {
-        data.flashcards.forEach(f => { state.flashcards.push(f); flashcardsAdded++; });
-      }
-      saveState();
-      showToast(`✅ ${subjectsAdded} مادة، ${lecturesAdded} محاضرة، ${filesAdded} ملف، ${questionsAdded} سؤال، ${flashcardsAdded} بطاقة`);
-      refreshAdminAll();
-      renderPublicPage();
-    }
-
-    function processBulkContentFeed() {
-      const input = document.getElementById("bulkContentJsonInput").value.trim();
-      if (!input) { showToast("الصق JSON أولاً", "amber"); return; }
-      try {
-        const data = JSON.parse(input);
-        processFeedObject(data);
-        document.getElementById("bulkContentJsonInput").value = "";
-      } catch (e) {
-        showToast("❌ خطأ في JSON: " + e.message, "red");
-      }
-    }
-
-    function processBulkQuestionsFeed() {
-      const input = document.getElementById("bulkQuestionsJsonInput").value.trim();
-      const subjectId = document.getElementById("bulkQSubjectSelect").value;
-      const defaultModel = document.getElementById("bulkQDefaultModel").value.trim() || "Model 1";
-      if (!input) { showToast("الصق JSON أولاً", "amber"); return; }
-      try {
-        const arr = JSON.parse(input);
-        if (!Array.isArray(arr)) throw new Error("Not array");
-        let added = 0;
-        arr.forEach(q => {
-          if (q.text && q.options && Array.isArray(q.options)) {
-            state.questions.push({
-              subjectId: q.subjectId || subjectId,
-              model: q.model || defaultModel,
-              text: String(q.text),
-              options: q.options.map(String),
-              correct: parseInt(q.correct) || 0,
-              explanation: q.explanation || "",
-              image: q.image || ""
-            });
-            added++;
-          }
-        });
-        saveState();
-        document.getElementById("bulkQuestionsJsonInput").value = "";
-        showToast(`✅ تم إضافة ${added} سؤال`);
-        refreshAdminAll();
-        renderPublicPage();
-      } catch (e) {
-        showToast("❌ خطأ في JSON: " + e.message, "red");
-      }
-    }
-
-    // ============ Announcements ============
-    function renderAdminAnnouncements() {
-      const list = document.getElementById("adminAnnouncementsList");
-      if (state.announcements.length === 0) {
-        list.innerHTML = '<p class="text-slate-500 text-center py-2 text-xs">لا إعلانات</p>';
-        return;
-      }
-      list.innerHTML = state.announcements.map((a, i) =>
-        `<div class="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2 text-xs">
-          <span class="text-white">${escapeHtml(a.text)}</span>
-          <button type="button" onclick="deleteAnnouncement(${i})" class="text-red-400">✕</button>
-        </div>`
-      ).join("");
-    }
-
-    function addAnnouncement(event) {
-      event.preventDefault();
-      const text = document.getElementById("annTextInput").value.trim();
-      if (!text) return;
-      state.announcements.unshift({ id: "ann_" + Date.now(), text, date: new Date().toLocaleDateString("ar-EG") });
-      saveState();
-      document.getElementById("annTextInput").value = "";
-      showToast("✅ تم النشر");
-      refreshAdminAll();
-      renderPublicPage();
-    }
-
-    function deleteAnnouncement(i) {
-      state.announcements.splice(i, 1);
-      saveState();
-      refreshAdminAll();
-    }
-
-    function saveWhatsappChannel() {
-      const url = document.getElementById("whatsappChannelUrlInput").value.trim();
-      state.payment.whatsappChannel = url;
-      saveState();
-      showToast("✅ تم حفظ الرابط");
-    }
-
-    // ============ GitHub Publish ============
-    function saveGithubToken() {
-      const token = document.getElementById("ghTokenInput").value.trim();
-      if (!token) { showToast("أدخل التوكن", "amber"); return; }
-      localStorage.setItem("gh_token", token);
-      showToast("✅ تم حفظ التوكن");
-    }
-
-    function updateAdminPasswordLocally() {
-      const newPass = document.getElementById("adminPasswordEditInput").value.trim();
-      if (newPass.length < 4) { showToast("كلمة قصيرة جداً", "amber"); return; }
-      ADMIN_PASSWORD = newPass;
-      state.adminPassword = newPass;
-      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ adminPassword: newPass })); } catch {}
-      saveState();
-      showToast("✅ تم تحديث كلمة المرور");
-    }
-
-    function copyPlatformLink() {
-      navigator.clipboard.writeText(window.location.href).then(() => showToast("✅ تم نسخ الرابط")).catch(() => showToast("❌ فشل النسخ", "red"));
-    }
-
-    function publishDirectlyToGitHub() {
-      const token = localStorage.getItem("gh_token");
-      if (!token) { showToast("أدخل GitHub Token أولاً", "amber"); return; }
-      const status = document.getElementById("publishStatus");
-      status.textContent = "🚀 جاري النشر...";
-      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE_PATH}`;
-      fetch(apiUrl, {
-        headers: { "Authorization": `token ${token}`, "Accept": "application/vnd.github.v3+json" }
-      })
-        .then(r => r.json())
-        .then(data => {
-          const sha = data.sha;
-          return fetch(apiUrl, {
-            method: "PUT",
-            headers: { "Authorization": `token ${token}`, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" },
-            body: JSON.stringify({
-              message: "تحديث المنصة من لوحة التحكم",
-              content: btoa(unescape(encodeURIComponent(html))),
-              sha: sha
-            })
-          });
-        })
-        .then(r => r.json())
-        .then(data => {
-          if (data.commit) {
-            status.textContent = "✅ تم النشر بنجاح!";
-            status.className = "text-xs font-bold text-emerald-400";
-            showToast("✅ تم النشر للطلاب");
-          } else {
-            status.textContent = "❌ فشل النشر";
-            status.className = "text-xs font-bold text-red-400";
-          }
-        })
-        .catch(err => {
-          status.textContent = "❌ فشل الاتصال بـ GitHub";
-          status.className = "text-xs font-bold text-red-400";
-        });
-    }
-
-    // ============ Utilities ============
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return "";
-      return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
     // ============ PWA (Service Worker + Manifest) ============
     function registerPWA() {
-      // Manifest via Blob
       const manifest = {
         name: "منصة المالك الطبية",
         short_name: "المالك",
@@ -2277,13 +2248,10 @@
       link.href = URL.createObjectURL(blob);
       document.head.appendChild(link);
 
-      // Service Worker
       if ("serviceWorker" in navigator) {
         const swCode = `
           const CACHE_NAME = "malik-medical-v2";
-          self.addEventListener("install", e => {
-            self.skipWaiting();
-          });
+          self.addEventListener("install", e => { self.skipWaiting(); });
           self.addEventListener("activate", e => {
             e.waitUntil(
               caches.keys().then(keys => Promise.all(
@@ -2315,12 +2283,20 @@
       }
     }
 
+    // ============ Splash Screen Hide ============
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("splashScreen").classList.add("hidden-splash");
+      }, 1200);
+    });
+
     // ============ Init ============
     function init() {
       loadState();
       renderPublicPage();
       registerPWA();
-      // إغلاق المترجم عند الضغط خارجه
+      applyPlatformName();
+
       document.addEventListener("click", (e) => {
         const panel = document.getElementById("translatorPanel");
         const fab = document.getElementById("translatorFab");
@@ -2328,17 +2304,13 @@
           panel.classList.remove("open");
         }
       });
-      // إغلاق البحث عند الضغط خارجه
+
       document.addEventListener("click", (e) => {
         const results = document.getElementById("globalSearchResults");
         const input = document.getElementById("globalSearchInput");
         if (!results.classList.contains("hidden") && !results.contains(e.target) && e.target !== input) {
           results.classList.add("hidden");
         }
-      });
-      // Enter in admin pass
-      document.getElementById("adminPassInput").addEventListener("keypress", (e) => {
-        if (e.key === "Enter") checkAdminLogin();
       });
     }
 
